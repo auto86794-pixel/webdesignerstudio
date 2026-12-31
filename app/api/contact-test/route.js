@@ -20,7 +20,7 @@ export async function POST(request) {
   attempted = true;
   try {
     const result = await sendTestEmail(conf);
-    if (!result.accepted) return response(502, { ok: false, message: 'A Brevo nem fogadta el a tesztlevelet.', providerStatus: result.status });
+    if (!result.accepted) return response(502, { ok: false, message: 'A Brevo nem fogadta el a tesztlevelet.', providerStatus: result.status, diagnostic: result.diagnostic });
     return response(200, { ok: true, message: 'A Brevo elfogadta a TESZT üzenetet.', providerStatus: 201 });
   } catch {
     return response(502, { ok: false, message: 'A Brevo-kérés nem fejeződött be ellenőrizhetően.' });

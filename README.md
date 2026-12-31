@@ -1,4 +1,4 @@
-# Webdesigner Studio 1.1.2
+# Webdesigner Studio 1.1.3
 
 Reszponzív Next.js webapp, éles domain: https://webdesignerstudio.hu.
 - Next.js 16.2.12, React 19.3.1, Node 24 LTS.
@@ -12,7 +12,7 @@ Reszponzív Next.js webapp, éles domain: https://webdesignerstudio.hu.
 A ZIP-et csomagold ki a meglévő projektmappába felülírással, majd CMD:
 ```cmd
 git add .
-git commit -m "Webdesigner Studio 1.1.2 - vedett Brevo teszt"
+git commit -m "Webdesigner Studio 1.1.3 - Brevo diagnosztika"
 git push
 ```
 A Vercel automatikusan deployol. A project Settings → Domains részében ellenőrizd a **webdesignerstudio.hu** egyéni domaint; az adott projekthez mutatott DNS rekordokat a domain-szolgáltatónál add meg. A www.webdesignerstudio.hu opcionálisan átirányítható a fő domainre. Ne töröld a levelezési rekordokat. A domain DNS- és HTTPS-ellenőrzése külön lépés.
@@ -57,3 +57,6 @@ Hivatkozások:
 ## 1.1.2 – védett Brevo-teszt
 A publikus ajánlatkérő változatlanul csak a jóváhagyott adatkezelési oldal után aktív. Az /api/contact-test külön POST végpont, amely időkorlátos, 256 bites titkos token nélkül 404 választ ad. A token formátuma: lejárat Unix milliszekundumban, pont, 64 kisbetűs hexadecimális karakter. Legfeljebb 24 óráig érvényes; a teszt egyetlen előre megadott, fiktív üzenetet küld a meglévő BREVO_TO_EMAIL címre, nem fogad űrlapadatokat.
 A CONTACT_TEST_TOKEN csak ideiglenesen, Sensitive típusú szerveroldali Vercel környezeti változóként szükséges. A teszt után törlendő. A teszt üzenete [TESZT] Webdesigner Studio – Brevo ellenőrzés tárgyú. Az API 201 elfogadást ellenőrzi, a kézbesítést a címzett postaládájában kell megerősíteni.
+
+## 1.1.3
+A jelszóval védett tesztvégpont a szolgáltató hibakódját és a kitakart hibaüzenetet is megmutatja, és elkülöníti az IP-jogosultságot, az API-kulcsot, a hozzáférési jogosultságot és a feladóhibát. A publikus űrlap nem teszi közzé ezeket az adatokat, annak működése változatlan.

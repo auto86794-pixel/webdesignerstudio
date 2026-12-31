@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { authorizeTest, getTestConfig, sendTestEmail } from '../lib/contact-test.mjs';
+import { authorizeTest, getTestConfig, sendTestEmail, providerDiagnostic } from '../lib/contact-test.mjs';
 const now = 1798750000000;
 const token = String(now + 600000) + '.' + 'a'.repeat(64);
 test('test route auth fails when token unset',()=>assert.equal(authorizeTest('', 'Bearer '+token,now),false));
@@ -22,4 +22,9 @@ test('test sends only fixed message to configured recipient; real network not ca
  });
  assert.deepEqual(result,{accepted:true,status:201});
 });
-test('provider rejection returns its numeric status',async()=>assert.deepEqual(await sendTestEmail({apiKey:'x',sender:'a@example.com',receiver:'b@example.com'},async()=>({status:403})),{accepted:false,status:403}));
+test('provider rejection returns its numeric status',async()=>assert.deepEqual(await sendTestEmail({apiKey:'x',sender:'a@example.com',receiver:'b@example.com'},async()=>({status:403})),{accepted:false,status:403,diagnostic:{category:'forbidden',code:'',message:''}}));
+
+test('IP rejection identified',()=>assert.equal(providerDiagnostic(401,{code:'unauthorized',message:'We have detected you are using an unrecognised IP address 192.0.2.1'}).category,'ip_not_authorized'));
+test('key rejection identified',()=>assert.equal(providerDiagnostic(401,{message:'Invalid API key'}).category,'api_key_invalid'));
+test('permission rejection identified',()=>assert.equal(providerDiagnostic(403,{message:'Access denied for resource transactional email'}).category,'permission_denied'));
+test('sensitive values redacted from provider message',()=>{const d=providerDiagnostic(401,{message:'invalid API key xkeysib-secret-123 for owner@example.com'},{apiKey:'xkeysib-secret-123'});assert.ok(!d.message.includes('secret-123'));assert.ok(!d.message.includes('owner@example.com'));});
