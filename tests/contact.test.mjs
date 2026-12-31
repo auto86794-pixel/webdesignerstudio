@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getContactConfig, validateContact, sendContact } from '../lib/contact.mjs';
 const valid = { name:'Teszt Elek',email:'teszt@example.com',phone:'',project:'Landing oldal',message:'Teszt projektleírás.',consent:true,companyWebsite:'' };
-const env={BREVO_API_KEY:'test-key',BREVO_SENDER_EMAIL:'sender@example.com',BREVO_TO_EMAIL:'owner@example.com',CONTACT_CONTROLLER_NAME:'Teszt üzemeltető',CONTACT_CONTROLLER_ADDRESS:'Teszt cím',CONTACT_CONTROLLER_EMAIL:'privacy@example.com',CONTACT_RETENTION:'Teszt retention',CONTACT_TRANSFER_NOTICE:'Teszt transfer',CONTACT_PRIVACY_APPROVED:'true'};
+const env={CONTACT_MODE:'brevo',BREVO_API_KEY:'test-key',BREVO_SENDER_EMAIL:'sender@example.com',BREVO_TO_EMAIL:'owner@example.com',CONTACT_CONTROLLER_NAME:'Teszt üzemeltető',CONTACT_CONTROLLER_ADDRESS:'Teszt cím',CONTACT_CONTROLLER_EMAIL:'privacy@example.com',CONTACT_RETENTION:'Teszt retention',CONTACT_TRANSFER_NOTICE:'Teszt transfer',CONTACT_PRIVACY_APPROVED:'true'};
 test('missing configuration disables contact',()=>assert.equal(getContactConfig({}).ready,false));
 test('complete configuration enables contact',()=>assert.equal(getContactConfig(env).ready,true));
 test('incomplete privacy details disable contact',()=>assert.equal(getContactConfig({...env,CONTACT_CONTROLLER_ADDRESS:''}).ready,false));
@@ -32,3 +32,5 @@ test('Brevo contract, approved sender, fixed recipient, reply-to, notice and mes
  assert.equal(ok,true);
 });
 test('provider rejection returns failure',async()=>assert.equal(await sendContact(valid,getContactConfig(env),async()=>({status:401})),false));
+
+test('email mode never enables server contact',()=>assert.equal(getContactConfig({...env,CONTACT_MODE:'email'}).ready,false));

@@ -1,4 +1,5 @@
 import { authorizeTest, getTestConfig, sendTestEmail } from '../../../lib/contact-test.mjs';
+import { getContactMode } from '../../../lib/contact-mode.mjs';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -11,7 +12,7 @@ function response(status, data) {
 }
 
 export async function POST(request) {
-  if (!authorizeTest(process.env.CONTACT_TEST_TOKEN, request.headers.get('authorization'))) {
+  if (getContactMode() !== 'brevo' || !authorizeTest(process.env.CONTACT_TEST_TOKEN, request.headers.get('authorization'))) {
     return response(404, { ok: false, message: 'Not found' });
   }
   if (attempted) return response(409, { ok: false, message: 'Ebben a futásban már történt tesztküldési kísérlet.' });
