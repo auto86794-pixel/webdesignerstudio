@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getContactConfig, validateContact, sendContact } from '../lib/contact.mjs';
+const valid = { name:'Teszt Elek',email:'teszt@example.com',phone:'',project:'Landing oldal',message:'Teszt projektleírás.',consent:true,companyWebsite:'' };
+const env={BREVO_API_KEY:'test-key',BREVO_SENDER_EMAIL:'sender@example.com',BREVO_TO_EMAIL:'owner@example.com',CONTACT_PRIVACY_URL:'https://example.com/privacy'};
+test('missing configuration disables contact',()=>assert.equal(getContactConfig({}).ready,false));
+test('complete configuration enables contact',()=>assert.equal(getContactConfig(env).ready,true));
+test('unsafe privacy URLs rejected',()=>assert.equal(getContactConfig({...env,CONTACT_PRIVACY_URL:'javascript:alert(1)'}).ready,false));
+test('valid inquiry with optional empty phone',()=>assert.equal(validateContact(valid).value.email,valid.email));
+test('rejects invalid email',()=>assert.ok(validateContact({...valid,email:'invalid'}).error));
+test('rejects missing consent',()=>assert.ok(validateContact({...valid,consent:false}).error));
+test('rejects unknown project',()=>assert.ok(validateContact({...valid,project:'<script>'}).error));
+test('rejects honeypot',()=>assert.ok(validateContact({...valid,companyWebsite:'bot'}).error));
+test('rejects oversized description',()=>assert.ok(validateContact({...valid,message:'a'.repeat(2001)}).error));
+test('rejects invalid phone',()=>assert.ok(validateContact({...valid,phone:'hello'}).error));
+test('Brevo contract, approved sender, fixed recipient, reply-to, notice and message; no real outbound call',async()=>{
+ const config=getContactConfig(env);
+ const ok=await sendContact(validateContact(valid).value,config,async(url,request)=>{
+   assert.equal(url,'https://api.brevo.com/v3/smtp/email');
+   assert.equal(request.headers['api-key'],'test-key');
+   const body=JSON.parse(request.body);
+   assert.equal(body.sender.email,'sender@example.com');
+   assert.deepEqual(body.to,[{email:'owner@example.com'}]);
+   assert.equal(body.replyTo.email,'teszt@example.com');
+   assert.match(body.textContent,/Adatkezelési hozzájárulás/);
+   assert.match(body.textContent,/Teszt projektleírás/);
+   assert.match(body.textContent,/https:\/\/example\.com\/privacy/);
+   return {status:201};
+ });
+ assert.equal(ok,true);
+});
+test('provider rejection returns failure',async()=>assert.equal(await sendContact(valid,getContactConfig(env),async()=>({status:401})),false));
