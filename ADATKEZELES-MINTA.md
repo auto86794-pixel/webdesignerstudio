@@ -4,7 +4,7 @@
 
 Az ajánlatkérő űrlaphoz a következő információkat kell pontosítani:
 - Adatkezelő teljes hivatalos neve, székhelye vagy címe, elérhetősége, szükség szerint további azonosító adatok.
-- A weboldal elérhetősége: https://webdesigner.hu.
+- A weboldal elérhetősége: https://webdesignerstudio.hu.
 - Kezelt adatok: név, e-mail, opcionális telefonszám, projekt típusa, üzenet, az adatkezelési nyilatkozat megjelölése és a küldés időpontja.
 - Cél: érdeklődés és ajánlatkérés megválaszolása, kapcsolattartás. A jelenlegi form nem tartalmaz hírlevél-feliratkozást.
 - Jogalap: az üzemeltetőnek meg kell határoznia (a jelenlegi felület hozzájárulási jelölőnégyzetet tartalmaz; szerződéskötést megelőző lépések esetén más jogalap is szóba jöhet).

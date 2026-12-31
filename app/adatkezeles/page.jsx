@@ -1,0 +1,53 @@
+import { getPrivacyConfig } from '../../lib/privacy.mjs';
+
+export const dynamic = 'force-dynamic';
+export const metadata = {
+  title: 'Adatkezelési tájékoztató | Webdesigner Studio',
+  description: 'Tájékoztató a Webdesigner Studio webes ajánlatkérő űrlapjának adatkezeléséről.',
+  alternates: { canonical: '/adatkezeles' },
+  robots: { index: false, follow: true },
+};
+
+export default function PrivacyPage() {
+  const c = getPrivacyConfig();
+  return (
+    <>
+      <header className="header"><div className="wrap"><a className="brand" href="/" aria-label="Webdesigner Studio kezdőlap"><img className="brand-mark" src="/logo-w.svg" alt="" width="68" height="44"/><span><strong>Web<span className="brand-accent">designer</span></strong><small>STUDIO</small></span></a><a className="btn secondary" href="/#kapcsolat">Vissza az ajánlatkéréshez</a></div></header>
+      <main className="privacy-layout">
+        <div className="wrap">
+          <div className="privacy-sheet">
+            <span className="eyebrow">Webdesigner Studio</span>
+            <h1>Adatkezelési tájékoztató</h1>
+            {!c.ready && <div className="form-notice" role="status">A tájékoztató előkészítés alatt áll; az online ajánlatkérő űrlap még nem fogad adatokat. Ez a szöveg az üzemeltető jóváhagyásáig tájékoztatótervezet.</div>}
+            {c.complete ? (
+              <>
+                <p>Ez a tájékoztató a webdesignerstudio.hu oldalon található ajánlatkérő űrlap működésére vonatkozik.</p>
+                <h2>1. Adatkezelő</h2>
+                <dl><dt>Hivatalos név</dt><dd>{c.name}</dd><dt>Cím / székhely</dt><dd>{c.address}</dd><dt>Adatkezelési kapcsolattartás</dt><dd><a href={'mailto:' + c.email}>{c.email}</a></dd></dl>
+                <h2>2. Az adatkezelés célja és jogalapja</h2>
+                <p>Az űrlap adatait a beérkezett érdeklődés megválaszolására, a kért projekt egyeztetésére és ajánlat előkészítésére használjuk. Az űrlap a kitöltő önkéntes hozzájárulásán alapul (GDPR 6. cikk (1) bekezdés a) pont). A hozzájárulás bármikor visszavonható a fenti e-mail-címen; ez a korábbi adatkezelés jogszerűségét nem érinti.</p>
+                <p>Az ajánlatkérés nem jelent hírlevél-feliratkozást, és nem eredményez automatizált marketingüzeneteket.</p>
+                <h2>3. Kezelt adatok</h2>
+                <ul><li>Név és e-mail-cím.</li><li>Telefonszám, ha a kitöltő megadja.</li><li>Projekt típusa és az üzenetben megadott részletek.</li><li>A hozzájárulás megjelölése, a beküldés ideje és a tájékoztató címe.</li></ul>
+                <p>Az adatközlés önkéntes, nem jogszabályi vagy szerződéses kötelezettség. A kötelező mezők nélkül az űrlap nem továbbítható. Kérjük, ne adjon meg különleges személyes adatot vagy bizalmas belépési adatot a projektleírásban.</p>
+                <h2>4. A továbbítás és a címzettek</h2>
+                <p>Az alkalmazás a megadott adatokat tranzakciós e-mail formájában, a Brevo e-mail-küldő szolgáltatásán keresztül továbbítja az adatkezelő által kijelölt postaládába. Az alkalmazás nem menti az ajánlatkéréseket külön adatbázisba. A Vercel tárhelyszolgáltató, a Brevo tranzakciós e-mail szolgáltató és az adatkezelő levelezési szolgáltatója a szolgáltatások teljesítéséhez szükséges mértékben kezelhet adatokat és műszaki naplókat.</p>
+                <p className="preserve-lines">{c.transfers}</p>
+                <h2>5. Megőrzés és biztonság</h2>
+                <p className="preserve-lines">{c.retention}</p>
+                <p>A webes űrlap a visszaélések korlátozásához átmeneti technikai azonosítót használ (hash-elt IP-adat, 10 perces korlátozási időablak az alkalmazáspéldány memóriájában; a lejárt bejegyzéseket a következő kéréskor törli). Az API-kulcs szerveroldali, az adatokat a szolgáltatók HTTPS-kapcsolata továbbítja. Az adatkezelő felel a postaláda és a szolgáltatói naplók megfelelő megőrzési beállításaiért.</p>
+                <h2>6. Az érintettek jogai</h2>
+                <p>Az alkalmazandó feltételek szerint kérhető hozzáférés, helyesbítés, törlés, az adatkezelés korlátozása, adathordozhatóság, illetve az adatkezelés elleni tiltakozás. A hozzájárulás visszavonható. A kérelmeket a fenti adatkezelési e-mail-címen lehet benyújtani.</p>
+                <p>Az érintett panaszt nyújthat be a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (<a href="https://naih.hu/" target="_blank" rel="noopener noreferrer">naih.hu</a>), illetve bírósági jogorvoslatot vehet igénybe.</p>
+                <h2>7. Automatizált döntéshozatal</h2>
+                <p>Az ajánlatkérő űrlap nem végez profilalkotást vagy automatizált döntéshozatalt.</p>
+              </>
+            ) : <p>Az üzemeltető adatai, a megőrzési és adattovábbítási feltételek véglegesítés alatt állnak. Az online ajánlatkérő addig inaktív.</p>}
+            <a className="btn" href="/#kapcsolat">Vissza a kapcsolatfelvételhez</a>
+          </div>
+        </div>
+      </main>
+      <footer className="footer"><div className="wrap"><strong>Webdesigner Studio · webdesignerstudio.hu</strong><a href="/">Főoldal</a></div></footer>
+    </>
+  );
+}

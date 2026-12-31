@@ -1,8 +1,9 @@
 import './globals.css';
+import { SITE_URL } from '../lib/privacy.mjs';
 
 const title = 'Webdesigner Studio | Modern weboldalak és webalkalmazások';
 const description = 'Modern weboldalak, landing oldalak és webalkalmazások. Ötletét valóra váltjuk a Webdesigner Studio személyre szabott megoldásaival.';
-const url = 'https://webdesigner.hu';
+const url = SITE_URL;
 
 export const metadata = {
   metadataBase: new URL(url),

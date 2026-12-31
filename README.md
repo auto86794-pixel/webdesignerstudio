@@ -1,84 +1,55 @@
-# Webdesigner Studio 1.1.0
+# Webdesigner Studio 1.1.1
 
-A Facebook-oldal arculatához készült, mobilbarát magyar landing webapp. Éles domain: `https://webdesigner.hu`.
+Reszponzív Next.js webapp, éles domain: https://webdesignerstudio.hu.
+- Next.js 16.2.12, React 19.3.1, Node 24 LTS.
+- A már működő dizájn, W-logó és Facebook-kapcsolat változatlan.
+- Az ajánlatkérő űrlap Brevo tranzakciós e-mailt használ; adatbázis nem szükséges.
+- Javított domain: canonical, OG / megosztási kép, JSON-LD, sitemap, robots, lábléc és e-mailszöveg.
+- Saját adatkezelési aloldal: /adatkezeles.
 
-## Technológia
-- Next.js 16.2.12 (App Router)
-- React 19.3.1
-- Node.js 24 LTS
-- Saját CSS és SVG illusztrációk
-- SEO: canonical, Open Graph kép, Twitter Card, sitemap.xml, robots.txt, JSON-LD
-- Külső adatbázis nem szükséges. Az online ajánlatkéréshez Brevo-kulcs, feladó, címzett és közzétett adatkezelési tájékoztató szükséges.
+## Meglévő GitHub–Vercel projekt frissítése
 
-## Helyi teszt (Windows CMD vagy PowerShell)
-
-```bash
-npm ci
-npm run dev
-```
-
-Böngésző: http://localhost:3000
-Éles build: `npm run build`, majd `npm start`.
-
-## GitHub és Vercel
-1. Csomagold ki a ZIP-et a projektmappába.
-2. Új GitHub repository esetén a projekt gyökeréből:
-   ```bash
-   git init
-   git add .
-   git commit -m "Webdesigner Studio 1.0.1"
-   git branch -M main
-   git remote add origin https://github.com/FELHASZNALO/webdesigner-studio.git
-   git push -u origin main
-   ```
-   A remote URL-t a saját, előre létrehozott repository tényleges URL-jére cseréld. Meglévő repo esetén ne futtasd újra a git init és remote add parancsokat.
-3. Vercel: Add New → Project → a GitHub repository importálása. Framework: Next.js, Root Directory: a package.json-t tartalmazó könyvtár. A build/install parancsok maradhatnak automatikusak. Environment Variables: az ajánlatkéréshez állítsd be az alábbi négy változót.
-4. Sikeres deploy után: a projekt Settings → Domains részében add hozzá a webdesigner.hu domaint. Ha a www változatot is használod, add hozzá a www.webdesigner.hu címet és állítsd átirányításra a fő domainre.
-5. A domain DNS-szolgáltatójánál a Vercel által az adott projekthez mutatott rekordokat add meg; ne töröld a levelezési MX és kapcsolódó TXT rekordokat. Ellenőrizd az HTTPS-t és a domain állapotát.
-6. Élesítés után add meg a Facebook-oldal webhely mezőjében a https://webdesigner.hu címet. Ellenőrizd a /robots.txt és /sitemap.xml végpontokat.
-
-## Tartalom módosítása
-- app/page.jsx: oldal szövege és szerkezete, Facebook-kapcsolat
-- app/globals.css: arculat, reszponzív dizájn
-- app/layout.jsx: kereső- és közösségi metadata
-- app/sitemap.js, app/robots.js: keresőrobotok beállítása
-- public/icon.svg, public/og-image.png: arculati grafika
-
-A Facebook-kapcsolat továbbra is elérhető. A 1.1.0 űrlap a megadott e-mail-címre küldi az ajánlatkérést a Brevo tranzakciós API-ján keresztül. Az app nem tárolja adatbázisban a beérkezett adatokat.
-
-## 1.0.1 változások
-- A Facebook-arculatra épülő, kör és alsó felirat nélküli kék–lila W embléma, mellette a Webdesigner Studio név.
-- A webhely ikonja és közösségi megosztási képe is az új W jelhez igazodik.
-
-## 1.1.0 – ajánlatkérő űrlap
-
-### Vercel környezeti változók
-A projekt Settings → Environment Variables menüjében add hozzá (Production környezet):
-
-| Név | Érték |
-|---|---|
-| BREVO_API_KEY | Saját Brevo API-kulcs; ne osszd meg és ne commitold. |
-| BREVO_SENDER_EMAIL | Brevo által hitelesített saját feladó e-mail-címe. |
-| BREVO_TO_EMAIL | Az ajánlatkéréseket fogadó e-mail-cím. |
-| CONTACT_PRIVACY_URL | Az üzemeltető végleges, nyilvános, HTTPS adatkezelési tájékoztatójának pontos címe. |
-
-A beállítások után Redeploy szükséges. Amíg bármelyik érték hiányzik vagy érvénytelen, az űrlap **nem küld adatot**; a Facebook-gomb továbbra is használható. A CONTACT_PRIVACY_URL nem lehet mintacím: élesítés előtt a tájékoztatót az üzemeltetőnek véglegesítenie és közzétennie kell. Az ADATKEZELES-MINTA.md csak egy kitöltendő tervezet, nem éles tájékoztató.
-
-Helyileg a .env.example másolatát nevezd át .env.local-ra, töltsd ki, majd futtasd az npm run dev parancsot. A .env.local nem kerülhet a GitHubra.
-
-### Működés
-- Az ajánlatkérés a /api/contact szerveroldali végpontra érkezik; a Brevo API-kulcs nem kerül a böngészőbe.
-- Név, e-mail, projekt, leírás és adatkezelési hozzájárulás szükséges; telefonszám opcionális.
-- Nincs automatikus marketingüzenet vagy adatbázis. A beérkező levélben a Reply-To a kitöltő e-mail-címe.
-- A sikerjelzés csak Brevo 201 (küldésre elfogadva) válasz esetén jelenik meg, nem garantálja a címzett postaládájába érkezést.
-- Szerveroldali validáció, azonos eredetű kérések ellenőrzése, rejtett honeypot mező és egyszerű, példányonkénti küldési korlátozás (5 kérés / 10 perc). Ez nem globális rate limit; később indokolt Vercel Firewall vagy tartós korlátozás, ha spam jelenik meg.
-- Teszt: npm test && npm run build. A tesztcsomag nem küld valódi levelet. Az első éles próba az üzemeltető által megadott fiókban szükséges.
-
-Brevo API dokumentáció: https://developers.brevo.com/reference/send-transac-email
-
-Frissítés meglévő Git repository-ban: csomagold ki felülírással, majd:
+A ZIP-et csomagold ki a meglévő projektmappába felülírással, majd CMD:
 ```cmd
 git add .
-git commit -m "Webdesigner Studio 1.1.0 - ajanlatkero urlap"
+git commit -m "Webdesigner Studio 1.1.1 - domain es adatkezeles"
 git push
 ```
+A Vercel automatikusan deployol. A project Settings → Domains részében ellenőrizd a **webdesignerstudio.hu** egyéni domaint; az adott projekthez mutatott DNS rekordokat a domain-szolgáltatónál add meg. A www.webdesignerstudio.hu opcionálisan átirányítható a fő domainre. Ne töröld a levelezési rekordokat. A domain DNS- és HTTPS-ellenőrzése külön lépés.
+
+## Vercel / Environment Variables
+
+A meglévő három Brevo-változó nem változik:
+- BREVO_API_KEY – a saját titkos Brevo API-kulcs
+- BREVO_SENDER_EMAIL – hitelesített saját feladó
+- BREVO_TO_EMAIL – az ajánlatkéréseket fogadó postafiók
+
+Az új, **nyilvános** adatkezelési oldalhoz:
+- CONTACT_CONTROLLER_NAME – az üzemeltető hivatalos neve
+- CONTACT_CONTROLLER_ADDRESS – az üzleti székhely vagy cím
+- CONTACT_CONTROLLER_EMAIL – nyilvános adatkezelési kapcsolattartó e-mail
+- CONTACT_RETENTION – az üzemeltető által ténylegesen alkalmazott megőrzési idő és kezdőpont / törlési feltételek szövege
+- CONTACT_TRANSFER_NOTICE – az üzemeltető szolgáltatói feltételei alapján ellenőrzött adattovábbítási, harmadik országbeli továbbítási és garanciákról szóló tájékoztatás; szükség esetén a szolgáltatói elérhetőségek és adatvédelmi tisztviselő adatai
+- CONTACT_PRIVACY_APPROVED – kezdetben false (vagy nincs beállítva); csak a teljes szöveg ellenőrzése és jóváhagyása után true
+
+A CONTACT_PRIVACY_URL régi változót a kód nem használja. Az adatkezelés linkje automatikusan a saját /adatkezeles oldalra vezet. Az értesítő e-mailbe már a https://webdesignerstudio.hu/adatkezeles cím kerül.
+
+**Az üzemeltető adatai nyilvánosan megjelennek a tájékoztató oldalon.** Ne adjon meg titkos vagy nem nyilvánosságra szánt adatokat. A szolgáltatók adattovábbítási és adatmegőrzési gyakorlatát a saját szerződések, beállítások alapján kell ellenőrizni (GDPR 13. cikk). Az adatkezelési oldal szövege az adott vállalkozás körülményei szerint jóváhagyandó. Ha hiányzik bármelyik érték vagy a jóváhagyás, az űrlap tiltott, nem küld adatot, a Facebook-gomb azonban működik. Az értékek mentése után szükséges a Redeploy.
+
+A beépített tájékoztató az ajánlatkérő űrlap adatkezelésére vonatkozik. Más funkciókhoz (pl. analitika, marketing, Facebook, CRM) külön tájékoztatás lehet szükséges. A megőrzési időt a postaláda és a szolgáltatók beállításaiban is ténylegesen alkalmazni kell.
+
+## Helyi fejlesztés és teszt
+```cmd
+npm ci
+npm test
+npm run build
+npm run dev
+```
+Helyi URL: http://localhost:3000. A .env.example másolatát helyileg .env.local néven töltsd ki. Titkos kulcsot ne commitolj!
+
+Az űrlap szerveroldali validációt, honeypot mezőt, azonos eredetű kérések ellenőrzését és példányonkénti egyszerű küldési korlátozást használ (nem globális rate limit).
+A tesztek nem küldenek valódi levelet. Az e-mail-sikerjelzés Brevo 201 választ jelent, a kézbesítést az üzemeltető postafiókjában szükséges ellenőrizni.
+
+Hivatkozások:
+- Brevo tranzakciós API: https://developers.brevo.com/reference/send-transac-email
+- GDPR 13. cikk: https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=hu
