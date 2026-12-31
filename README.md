@@ -1,4 +1,4 @@
-# Webdesigner Studio 1.0.0
+# Webdesigner Studio 1.0.1
 
 A Facebook-oldal arculatához készült, mobilbarát magyar landing webapp. Éles domain: `https://webdesigner.hu`.
 
@@ -26,7 +26,7 @@ Böngésző: http://localhost:3000
    ```bash
    git init
    git add .
-   git commit -m "Webdesigner Studio 1.0.0"
+   git commit -m "Webdesigner Studio 1.0.1"
    git branch -M main
    git remote add origin https://github.com/FELHASZNALO/webdesigner-studio.git
    git push -u origin main
@@ -45,3 +45,7 @@ Böngésző: http://localhost:3000
 - public/icon.svg, public/og-image.png: arculati grafika
 
 A kapcsolatfelvétel a meglévő Facebook-oldalra vezet. Ez a verzió nem gyűjt vagy továbbít ajánlatkérő űrlapadatokat. Az éles domainbeállítást és a Facebook-linket az üzemeltető végzi.
+
+## 1.0.1 változások
+- A Facebook-arculatra épülő, kör és alsó felirat nélküli kék–lila W embléma, mellette a Webdesigner Studio név.
+- A webhely ikonja és közösségi megosztási képe is az új W jelhez igazodik.
