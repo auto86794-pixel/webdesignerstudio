@@ -1,4 +1,4 @@
-# Webdesigner Studio 1.1.4
+# Webdesigner Studio 1.2.0
 
 Reszponzív Next.js webapp, éles domain: https://webdesignerstudio.hu.
 - Next.js 16.2.12, React 19.3.1, Node 24 LTS.
@@ -12,7 +12,7 @@ Reszponzív Next.js webapp, éles domain: https://webdesignerstudio.hu.
 A ZIP-et csomagold ki a meglévő projektmappába felülírással, majd CMD:
 ```cmd
 git add .
-git commit -m "Webdesigner Studio 1.1.4 - kozvetlen email kapcsolat"
+git commit -m "Webdesigner Studio 1.2.0 - referenciak"
 git push
 ```
 A Vercel automatikusan deployol. A project Settings → Domains részében ellenőrizd a **webdesignerstudio.hu** egyéni domaint; az adott projekthez mutatott DNS rekordokat a domain-szolgáltatónál add meg. A www.webdesignerstudio.hu opcionálisan átirányítható a fő domainre. Ne töröld a levelezési rekordokat. A domain DNS- és HTTPS-ellenőrzése külön lépés.
@@ -64,3 +64,9 @@ A jelszóval védett tesztvégpont a szolgáltató hibakódját és a kitakart h
 ## 1.1.4 – közvetlen e-mail kapcsolat
 Alapértelmezett a helyi e-mail-tervezet és közvetlen e-mail-gomb az infowebstudiox@gmail.com címre, valamint a Facebook-kapcsolat. A tervezetet a látogató saját levelezőprogramjában küldi el, vagy kimásolhatja; az oldal nem küldi automatikusan és nem menti szerverre az adatokat. A /api/contact és a védett teszt végpont ebben a módban tiltott. A Brevo-konfiguráció megmarad későbbi javításhoz. Csak működő, ellenőrzött Brevo-kapcsolat esetén, az adatkezelési tájékoztató jóváhagyásával állítsd CONTACT_MODE=brevo értékre.
 A tájékoztató a kapcsolati módot követi; az üzemeltető ellenőrizze a módosított szöveget.
+
+## 1.2.0 – éles referencia-galéria
+Három jóváhagyott projekt: TravelVia, AutoDealerCRM, TortaAI. A borítóképek a nyilvános kezdőlapokról rögzített, optimalizált WebP-fájlok. Kategóriaszűrő, nagyítható előnézet, billentyűzettel bezárható modális ablak és ellenőrzött élő hivatkozások. Nem szükséges új környezeti változó vagy adatbázis. A korábbi közvetlen e-mailes és Facebookos kapcsolatfelvétel változatlan.
+- Tartalom: lib/portfolio.mjs
+- Felület: app/portfolio.jsx
+- Képek: public/references/
