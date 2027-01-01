@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateOffer,validateCatalog,totals,allowedTransition} from '../lib/studio-offer.mjs';
+import {offerPDF} from '../lib/studio-offer-pdf.mjs';
+import {sendOffer} from '../lib/studio-offer-mail.mjs';
+const id='11111111-1111-4111-8111-111111111111';
+const item={title:'Prémium weboldal – érdeklődő űrlap',quantity:2,unitPrice:100000};
+const valid={leadId:id,title:'Weboldal',pricingMode:'net',vatRate:27,validUntil:'2027-02-01',note:'Egyeztetett feltételek.',items:[item]};
+test('valid offer and reject negative, fractional or missing values',()=>{assert.ok(validateOffer(valid,'2027-01-01'));for(const price of [-1,1.5,NaN])assert.equal(validateOffer({...valid,items:[{...item,unitPrice:price}]},'2027-01-01'),null);assert.equal(validateOffer({...valid,vatRate:100},'2027-01-01'),null)});
+test('net and gross arithmetic exact to HUF',()=>{assert.equal(totals([item],'net',27).gross,254000);const t=totals([{...item,unitPrice:127000}],'gross',27);assert.equal(t.net,200000);assert.equal(t.vat,54000);assert.equal(t.net+t.vat,t.gross)});
+test('catalog rejects invalid and cross-line titles',()=>{assert.equal(validateCatalog({title:'A\nB',unitPrice:5}),null);assert.ok(validateCatalog({title:'SEO',unitPrice:0}))});
+test('state transitions do not permit silent resend or editing sent',()=>{assert.equal(allowedTransition('sent','draft'),false);assert.equal(allowedTransition('unknown','sent'),true);assert.equal(allowedTransition('draft','accepted'),false)});
+const offer={id,title:'Weboldalkészítés',name:'Teszt Ügyfél',email:'test@example.invalid',valid_until:'2027-02-01',created_at:'2027-01-01T10:00:00Z',items:[item],pricing_mode:'net',vat_rate:27,note:'Őrizzük meg az ékezeteket.'};
+test('generates real PDF with embedded Hungarian font',async()=>{const p=await offerPDF(offer,{name:'Stúdió',address:'Teszt cím',email:'test@example.invalid'});assert.equal(p.slice(0,4).toString(),'%PDF');assert.ok(p.length>10000)});
+test('email uses lead recipient, PDF attachment and existing transport',async()=>{const res=await sendOffer(offer,Buffer.from('PDF'),{ready:true,transport:'smtp',receiver:'owner@example.invalid'},()=>assert.fail(),async(c,m)=>{assert.equal(c.receiver,offer.email);assert.equal(m.attachments[0].contentType,'application/pdf');return {accepted:true}});assert.equal(res,true)});

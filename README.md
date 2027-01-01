@@ -227,3 +227,17 @@ A 90 napos megőrzési felülvizsgálat a következő hét napon belül esedéke
 kivéve a megnyert státuszt (szerződéses adatok külön felülvizsgálata szükséges).
 Nincs automatikus törlés: a felülvizsgálat, az adatlap törlése és a postaláda/CSV/mentések kezelése az adatkezelő feladata.
 A belső jegyzet csak az egyeztetéshez szükséges adatot tartalmazhat. A tájékoztató kiegészül ezzel a kezeléssel.
+
+## 2.0.0 – Prémium ajánlatkészítő
+Az admin Ajánlatok menüje az érdeklődőkhöz kapcsolódik. Telepítsd a db/003-studio-offers.sql
+migrációt a meglévő Neon projektbe (előbb tesztágon). Az SQL nélkül a régi CRM működik.
+Árlista: saját nettó egységárak HUF-ban, nincs kitalált ár. Tételenként 1–100 darab, maximum 15 tétel.
+Az ajánlat összesítése a választott nettó/bruttó ármód és adókulcs alapján, forintra kerekítve történik.
+Az alkalmazandó áfakulcsot az üzemeltető állítja be. A PDF nem számla.
+A PDF a mentett ajánlatból készül; elküldött ajánlat nem szerkeszthető. Az árlistatételek utólagos
+módosítása nem módosítja az ajánlatban rögzített árakat.
+Valódi e-mail küldése csak külön megerősítéssel, az érdeklődő rögzített e-mail-címére, a meglévő Brevo
+beállításokkal történik. Nem igazolt küldés esetén nincs automatikus ismétlés; a postaládát ellenőrizni kell.
+A kézzel elküldött ajánlat, elfogadás és elutasítás kézi státusz. Az ajánlat PDF-ként is letölthető.
+Az érdeklődő törlése a hozzá kapcsolt ajánlatokat is törli; az exportált PDF és e-mail külön kezelendő.
+Az ajánlatlista a legutóbbi 100 rekordot, az érdeklődőkereső legfeljebb 100 találatot mutat.
