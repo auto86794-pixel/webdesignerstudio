@@ -34,7 +34,7 @@ export default function ContactForm({ ready, privacyUrl }) {
       form.reset();
       setStatus({ kind: 'success', message: result.message });
     } catch {
-      setStatus({ kind: 'error', message: 'Hálózati hiba történt. Kérjük, próbálkozzon újra vagy írjon Facebookon.' });
+      setStatus({ kind: 'error', message: 'Hálózati hiba történt. Kérjük, próbálkozzon újra vagy írjon közvetlenül e-mailt.' });
     }
   }
   return (

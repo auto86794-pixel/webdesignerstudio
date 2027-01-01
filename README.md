@@ -1,4 +1,4 @@
-# Webdesigner Studio 1.3.0
+# Webdesigner Studio 1.3.1
 
 Reszponzív Next.js webapp, éles domain: https://webdesignerstudio.hu.
 - Next.js 16.2.12, React 19.3.1, Node 24 LTS.
@@ -12,7 +12,7 @@ Reszponzív Next.js webapp, éles domain: https://webdesignerstudio.hu.
 A ZIP-et csomagold ki a meglévő projektmappába felülírással, majd CMD:
 ```cmd
 git add .
-git commit -m "Webdesigner Studio 1.3.0 - premium arculat"
+git commit -m "Webdesigner Studio 1.3.1 - Brevo SMTP"
 git push
 ```
 A Vercel automatikusan deployol. A project Settings → Domains részében ellenőrizd a **webdesignerstudio.hu** egyéni domaint; az adott projekthez mutatott DNS rekordokat a domain-szolgáltatónál add meg. A www.webdesignerstudio.hu opcionálisan átirányítható a fő domainre. Ne töröld a levelezési rekordokat. A domain DNS- és HTTPS-ellenőrzése külön lépés.
@@ -77,3 +77,26 @@ Három jóváhagyott projekt: TravelVia, AutoDealerCRM, TortaAI. A borítóképe
 - Az egységes W-embléma, favicon és közösségi megosztási kép.
 - A három valódi referenciakép, a szűrők, a kinagyítás, az e-mail-tervezet, a Facebook-link és a korábbi konfiguráció változatlan.
 - Nem szükséges új környezeti változó vagy adatbázis.
+
+## 1.3.1 – Brevo SMTP (választható)
+
+A prémium arculat, a három referencia, az adatkezelési jóváhagyás, a spamvédelem és a meglévő Brevo HTTP API mód változatlan. Az új Brevo SMTP mód a meglévő jóváhagyott feladót és címzettet használja, külön SMTP-hitelesítéssel. A két mód között nincs automatikus átváltás: ez megakadályozza, hogy bizonytalan küldési eredménynél duplikált e-mailt küldjünk.
+
+1. Brevo → Settings → SMTP & API → SMTP. Hozz létre egy külön SMTP-kulcsot (Webdesigner Studio), és másold ki a Brevo által megadott SMTP login értéket.
+2. Vercel → webdesignerstudio → Settings → Environment Variables, Production:
+   - `BREVO_SMTP_LOGIN`: a Brevo SMTP login (nem feltétlenül a feladó e-mail-címe).
+   - `BREVO_SMTP_KEY`: az új SMTP-kulcs, Secret/Sensitive típus. Ne küldd chatben, ne írd a Git-be.
+   - `BREVO_TRANSPORT=smtp`
+   - `BREVO_SMTP_PORT=587` (opcionális; alapértelmezés 587, csak 465/587/2525 megengedett).
+   - `CONTACT_MODE=brevo` (meglévő), a BREVO_SENDER_EMAIL és BREVO_TO_EMAIL változatlan.
+3. Az új 1.3.1 ZIP-et csomagold ki a meglévő projektmappába felülírással, majd:
+
+```cmd
+git add .
+git commit -m "Webdesigner Studio 1.3.1 - Brevo SMTP"
+git push
+```
+
+4. Zöld deploy után védett teszt vagy fiktív ajánlatkérés. A Brevo SMTP elfogadása nem bizonyítja önmagában a postaládába érkezést; ellenőrizd a címzett postaládáját is. Az SMTP-küldés idejére a Vercel-függvény megvárja a választ, kötelező TLS-t használ és nem tart fenn poololt kapcsolatot. Az éles Vercel-egress és a Brevo-hitelesítés külön ellenőrzendő. Ha port 587 nem működik, az alternatív portot csak a konkrét hiba ismeretében próbáld ki. A használati korlátok a Brevo csomagtól függenek.
+
+A `BREVO_TRANSPORT=api` értékkel visszatérhetsz a régi integrációhoz, `CONTACT_MODE=email` esetén pedig a helyi e-mail-tervezethez. Már élesített környezeti változó módosítása után Redeploy szükséges. A Brevo biztonsági beállításait nem kell módosítani az SMTP meglévő, engedélyezett konfigurációjához. A védett teszt token időkorlátos; a teszt után távolítsd el.

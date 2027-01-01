@@ -3,6 +3,7 @@ import { getContactConfig, validateContact, sendContact } from '../../../lib/con
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 45;
 
 const attempts = new Map();
 const WINDOW = 10 * 60 * 1000;
@@ -47,9 +48,9 @@ export async function POST(request) {
   if (validated.error) return reply(400, validated.error);
   try {
     const accepted = await sendContact(validated.value, config);
-    if (!accepted) return reply(502, 'Az üzenetet nem sikerült elküldeni. Kérjük, próbálkozzon újra vagy írjon Facebookon.');
+    if (!accepted) return reply(502, 'Az üzenetet nem sikerült elküldeni. Kérjük, próbálkozzon újra vagy írjon közvetlenül e-mailt.');
     return reply(200, 'Köszönjük! Az ajánlatkérést elküldtük. Hamarosan felvesszük Önnel a kapcsolatot.', true);
   } catch {
-    return reply(502, 'Az üzenetet nem sikerült elküldeni. Kérjük, próbálkozzon újra vagy írjon Facebookon.');
+    return reply(502, 'Az üzenetet nem sikerült elküldeni. Kérjük, próbálkozzon újra vagy írjon közvetlenül e-mailt.');
   }
 }
