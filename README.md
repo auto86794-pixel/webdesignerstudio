@@ -214,3 +214,16 @@ Hibás konfiguráció esetén a /admin betöltésekor a Vercel Runtime Logs
 olvasható. A naplóban nincs titkos érték, a nyilvános oldal továbbra is általános üzenetet mutat.
 Ha újra generálod a jelszót, mindkét új értéket ugyanabból a futtatásból állítsd be.
 A DB és a Brevo változók módosítása, illetve új SQL nem szükséges.
+
+## 1.9.0 – Studio CRM
+A db/002-studio-crm.sql adatmegőrző bővítés három mezőt és indexet ad hozzá.
+Főágon csak jóváhagyás után alkalmazható. Új adatbázis nem kell.
+SQL nélkül az 1.8-as ajánlatkérés, adminlista és CSV megmarad, az új CRM mezők inaktívak.
+A lista és Kanban az aktuális 25 találatot mutatja; a szerver oldali teendőszűrők az összes rekordot vizsgálják.
+A CSV a meglévő, státusz/keresés szerinti export, nem tartalmazza a belső jegyzetet és dátumokat.
+A visszahívás az adminban jelenik meg, nem küld automatikus értesítést.
+Az utolsó érdemi egyeztetést kézzel kell rögzíteni; ennek hiányában a beérkezés dátuma az irányadó.
+A 90 napos megőrzési felülvizsgálat a következő hét napon belül esedékes és lejárt rekordokat mutatja,
+kivéve a megnyert státuszt (szerződéses adatok külön felülvizsgálata szükséges).
+Nincs automatikus törlés: a felülvizsgálat, az adatlap törlése és a postaláda/CSV/mentések kezelése az adatkezelő feladata.
+A belső jegyzet csak az egyeztetéshez szükséges adatot tartalmazhat. A tájékoztató kiegészül ezzel a kezeléssel.
