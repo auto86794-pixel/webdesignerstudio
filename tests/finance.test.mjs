@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateEntry,validateVoid,normalizeYear,amounts,monthlyRows,MAX_AMOUNT} from '../lib/studio-finance.mjs';
+const id='12345678-0000-4000-8000-000000000001',today='2027-01-03';
+const base={projectId:id,kind:'advance',amount:127000,bookedOn:'2027-01-02',label:' Előleg '};
+test('payment validation and trimming',()=>assert.deepEqual(validateEntry(base,today),{projectId:id,kind:'advance',amount:127000,netCost:null,bookedOn:'2027-01-02',label:'Előleg'}));
+test('expense requires explicit net cost lower than or equal to gross',()=>{assert.equal(validateEntry({...base,kind:'expense',netCost:100000},today).netCost,100000);assert.equal(validateEntry({...base,kind:'expense'},today),null);assert.equal(validateEntry({...base,kind:'expense',netCost:127001},today),null);assert.equal(validateEntry({...base,kind:'expense',netCost:0},today).netCost,0);});
+test('rejects invalid payment amounts, types and future transaction dates',()=>{for(const x of [{amount:0},{amount:-1},{amount:1.5},{amount:MAX_AMOUNT+1},{amount:'5'},{kind:'other'},{bookedOn:'2027-01-04'},{bookedOn:'2027-02-30'},{projectId:'x'},{label:' '}])assert.equal(validateEntry({...base,...x},today),null);});
+test('refund is distinct transaction and no net cost',()=>assert.equal(validateEntry({...base,kind:'refund',netCost:10},today).netCost,null));
+test('void requires a reason',()=>{assert.equal(validateVoid({reason:' Elírás '}),'Elírás');assert.equal(validateVoid({reason:''}),null);assert.equal(validateVoid({reason:'x'.repeat(301)}),null);});
+test('year normalization',()=>{assert.equal(normalizeYear('2026',today),'2026');assert.equal(normalizeYear('2028',today),'2027');assert.equal(normalizeYear('abc',today),'2027');});
+test('payment balance, cost and estimated contribution distinguished',()=>{const r=amounts({contract_gross:'254000',contract_net:'200000',receipts:'127000',refunds:'10000',expenses:'63500',net_costs:'50000'});assert.equal(r.paid,117000);assert.equal(r.remaining,137000);assert.equal(r.cash,53500);assert.equal(r.estimatedMargin,150000);assert.equal(r.overpaid,0);});
+test('overpayment does not make remaining negative',()=>{const r=amounts({contract_gross:100,contract_net:100,receipts:150,refunds:0,expenses:0,net_costs:0});assert.equal(r.remaining,0);assert.equal(r.overpaid,50);});
+test('monthly data always includes zero months and preserves refunds',()=>{const rows=monthlyRows([{month:2,receipts:'150',refunds:'10',expenses:'30'}]);assert.equal(rows.length,12);assert.equal(rows[0].cash,0);assert.equal(rows[1].cash,110);});

@@ -28,5 +28,5 @@ export async function POST(request){
   else if(data.action==='delete'&&data.confirm===true)ok=await deleteLead(data.id);
   else return json({message:'Érvénytelen művelet.'},400);
   return ok?json({ok:true}):json({message:'Nem található.'},404);
- }catch{return json({message:'A mentés nem sikerült.'},503);}
+ }catch(e){if(e?.code==='23503')return json({message:'A kapcsolódó pénzügyi bejegyzések miatt a törlés blokkolt.'},409);return json({message:'A mentés nem sikerült.'},503);}
 }

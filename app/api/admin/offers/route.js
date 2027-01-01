@@ -40,5 +40,5 @@ export async function POST(request){
    return accepted?json({ok:true,message:'A Brevo befogadta az ajánlatot.'}):json({message:'A küldés nem igazolt. Ellenőrizze a levelezést; nincs automatikus újraküldés.'},502);
   }
   return json({message:'Érvénytelen művelet vagy lejárt ajánlat.'},400);
- }catch{console.warn('Studio offer action failed');return json({message:'A művelet nem igazolt. Frissítse a listát.'},503);}
+ }catch(e){if(e?.code==='23503')return json({message:'A kapcsolódó pénzügyi bejegyzések miatt a törlés blokkolt.'},409);console.warn('Studio offer action failed');return json({message:'A művelet nem igazolt. Frissítse a listát.'},503);}
 }

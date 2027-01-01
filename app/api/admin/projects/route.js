@@ -30,5 +30,5 @@ export async function POST(request){
   if(d.action==='deleteTask'&&d.confirm===true&&d.id&&validId(d.projectId))return await deleteTask(d.id,d.projectId)?json({ok:true}):missing();
   if(d.action==='deleteProject'&&d.confirm===true&&d.id)return await deleteProject(d.id)?json({ok:true}):missing();
   return json({message:'Érvénytelen művelet.'},400);
- }catch{console.warn('Studio project action failed');return json({message:'A művelet nem igazolt. Frissítse a listát.'},503);}
+ }catch(e){if(e?.code==='23503')return json({message:'A kapcsolódó pénzügyi bejegyzések miatt a törlés blokkolt.'},409);console.warn('Studio project action failed');return json({message:'A művelet nem igazolt. Frissítse a listát.'},503);}
 }
