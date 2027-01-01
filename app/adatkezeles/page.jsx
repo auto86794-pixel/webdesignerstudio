@@ -2,12 +2,9 @@ import { getPrivacyConfig } from '../../lib/privacy.mjs';
 import { getContactMode } from '../../lib/contact-mode.mjs';
 
 export const dynamic = 'force-dynamic';
-export const metadata = {
-  title: 'Adatkezelési tájékoztató | Webdesigner Studio',
-  description: 'Tájékoztató a Webdesigner Studio webes ajánlatkérő űrlapjának adatkezeléséről.',
-  alternates: { canonical: '/adatkezeles' },
-  robots: { index: false, follow: true },
-};
+import { pageMetadata } from '../../lib/seo.mjs';
+
+export const metadata = pageMetadata({ path: '/adatkezeles', title: 'Adatkezelési tájékoztató | Webdesigner Studio', description: 'Tájékoztató a Webdesigner Studio webes ajánlatkérő űrlapjának adatkezeléséről.', index: false });
 
 export default function PrivacyPage() {
   const c = getPrivacyConfig();
@@ -37,7 +34,7 @@ export default function PrivacyPage() {
                 <p className="preserve-lines">{c.transfers}</p>
                 <h2>5. Megőrzés és biztonság</h2>
                 <p className="preserve-lines">{c.retention}</p>
-                {mode === 'email' ? <p>A tervezetet az oldal nem menti adatbázisba, és automatikusan nem küldi el. Az adatkezelő felel a beérkezett e-mailek megőrzéséért és a szolgáltatói naplók megfelelő megőrzési beállításaiért.</p> : <p>A webes űrlap a visszaélések korlátozásához átmeneti technikai azonosítót használ (hash-elt IP-adat, 10 perces korlátozási időablak az alkalmazáspéldány memóriájában; a lejárt bejegyzéseket a következő kéréskor törli). Az API-kulcs szerveroldali, az adatokat a szolgáltatók HTTPS-kapcsolata továbbítja. Az adatkezelő felel a postaláda és a szolgáltatói naplók megfelelő megőrzési beállításaiért.</p>}
+                {mode === 'email' ? <p>A tervezetet az oldal nem menti adatbázisba, és automatikusan nem küldi el. Az adatkezelő felel a beérkezett e-mailek megőrzéséért és a szolgáltatói naplók megfelelő megőrzési beállításaiért.</p> : <p>A webes űrlap a visszaélések korlátozásához átmeneti technikai azonosítót használ (hash-elt IP-adat, 10 perces korlátozási időablak az alkalmazáspéldány memóriájában; a lejárt bejegyzéseket a következő kéréskor törli). A levelezési hitelesítő adatok szerveroldaliak; az adatokat a szolgáltatók titkosított HTTPS- vagy SMTP/TLS-kapcsolaton továbbítják. Az adatkezelő felel a postaláda és a szolgáltatói naplók megfelelő megőrzési beállításaiért.</p>}
                 <h2>6. Az érintettek jogai</h2>
                 <p>Az alkalmazandó feltételek szerint kérhető hozzáférés, helyesbítés, törlés, az adatkezelés korlátozása, adathordozhatóság, illetve az adatkezelés elleni tiltakozás. A hozzájárulás visszavonható. A kérelmeket a fenti adatkezelési e-mail-címen lehet benyújtani.</p>
                 <p>Az érintett panaszt nyújthat be a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (<a href="https://naih.hu/" target="_blank" rel="noopener noreferrer">naih.hu</a>), illetve bírósági jogorvoslatot vehet igénybe.</p>

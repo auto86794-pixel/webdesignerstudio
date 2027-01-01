@@ -1,6 +1,6 @@
-# Webdesigner Studio 1.3.1
+# Webdesigner Studio 1.4.0
 
-Reszponzív Next.js webapp, éles domain: https://webdesignerstudio.hu.
+Reszponzív Next.js webapp, éles domain: https://www.webdesignerstudio.hu.
 - Next.js 16.2.12, React 19.3.1, Node 24 LTS.
 - Prémium mélyzöld–bézs–arany arculat, megújult W-logó és megosztási kép; Facebook-kapcsolat változatlan.
 - Az ajánlatkérő űrlap Brevo tranzakciós e-mailt használ; adatbázis nem szükséges.
@@ -12,10 +12,10 @@ Reszponzív Next.js webapp, éles domain: https://webdesignerstudio.hu.
 A ZIP-et csomagold ki a meglévő projektmappába felülírással, majd CMD:
 ```cmd
 git add .
-git commit -m "Webdesigner Studio 1.3.1 - Brevo SMTP"
+git commit -m "Webdesigner Studio 1.4.0 - SEO GEO Premium"
 git push
 ```
-A Vercel automatikusan deployol. A project Settings → Domains részében ellenőrizd a **webdesignerstudio.hu** egyéni domaint; az adott projekthez mutatott DNS rekordokat a domain-szolgáltatónál add meg. A www.webdesignerstudio.hu opcionálisan átirányítható a fő domainre. Ne töröld a levelezési rekordokat. A domain DNS- és HTTPS-ellenőrzése külön lépés.
+A Vercel automatikusan deployol. A project Settings → Domains részében ellenőrizd a **webdesignerstudio.hu** egyéni domaint; az adott projekthez mutatott DNS rekordokat a domain-szolgáltatónál add meg. Az elsődleges domain a www.webdesignerstudio.hu; a www nélküli domain erre irányít át (308). Ne töröld a levelezési rekordokat. A domain DNS- és HTTPS-ellenőrzése külön lépés.
 
 ## Vercel / Environment Variables
 
@@ -32,7 +32,7 @@ Az új, **nyilvános** adatkezelési oldalhoz:
 - CONTACT_TRANSFER_NOTICE – az üzemeltető szolgáltatói feltételei alapján ellenőrzött adattovábbítási, harmadik országbeli továbbítási és garanciákról szóló tájékoztatás; szükség esetén a szolgáltatói elérhetőségek és adatvédelmi tisztviselő adatai
 - CONTACT_PRIVACY_APPROVED – kezdetben false (vagy nincs beállítva); csak a teljes szöveg ellenőrzése és jóváhagyása után true
 
-A CONTACT_PRIVACY_URL régi változót a kód nem használja. Az adatkezelés linkje automatikusan a saját /adatkezeles oldalra vezet. Az értesítő e-mailbe már a https://webdesignerstudio.hu/adatkezeles cím kerül.
+A CONTACT_PRIVACY_URL régi változót a kód nem használja. Az adatkezelés linkje automatikusan a saját /adatkezeles oldalra vezet. Az értesítő e-mailbe már a https://www.webdesignerstudio.hu/adatkezeles cím kerül.
 
 **Az üzemeltető adatai nyilvánosan megjelennek a tájékoztató oldalon.** Ne adjon meg titkos vagy nem nyilvánosságra szánt adatokat. A szolgáltatók adattovábbítási és adatmegőrzési gyakorlatát a saját szerződések, beállítások alapján kell ellenőrizni (GDPR 13. cikk). Az adatkezelési oldal szövege az adott vállalkozás körülményei szerint jóváhagyandó. Ha hiányzik bármelyik érték vagy a jóváhagyás, az űrlap tiltott, nem küld adatot, a Facebook-gomb azonban működik. Az értékek mentése után szükséges a Redeploy.
 
@@ -100,3 +100,24 @@ git push
 4. Zöld deploy után védett teszt vagy fiktív ajánlatkérés. A Brevo SMTP elfogadása nem bizonyítja önmagában a postaládába érkezést; ellenőrizd a címzett postaládáját is. Az SMTP-küldés idejére a Vercel-függvény megvárja a választ, kötelező TLS-t használ és nem tart fenn poololt kapcsolatot. Az éles Vercel-egress és a Brevo-hitelesítés külön ellenőrzendő. Ha port 587 nem működik, az alternatív portot csak a konkrét hiba ismeretében próbáld ki. A használati korlátok a Brevo csomagtól függenek.
 
 A `BREVO_TRANSPORT=api` értékkel visszatérhetsz a régi integrációhoz, `CONTACT_MODE=email` esetén pedig a helyi e-mail-tervezethez. Már élesített környezeti változó módosítása után Redeploy szükséges. A Brevo biztonsági beállításait nem kell módosítani az SMTP meglévő, engedélyezett konfigurációjához. A védett teszt token időkorlátos; a teszt után távolítsd el.
+
+## 1.4.0 – SEO & GEO Premium
+
+- Az éles, hitelesített **https://www.webdesignerstudio.hu** a canonical host; a sitemap, robots, megosztási metaadatok, strukturált adatok és ajánlatkérő értesítés adatkezelési linkje ehhez igazodik. A Vercelben már működő non-www → www 308 átirányítást őrizd meg.
+- A kezdőoldal egyértelmű keresési célú H1-et és 7, látható gyakori kérdést kapott. A már meglévő logó, színvilág, referenciák, űrlap és Brevo SMTP-konfiguráció megmarad.
+- Két indexelhető, egyedi tartalmú áttekintő oldal: `/szolgaltatasok` és `/referenciak`. A szolgáltatások részletes önálló aloldalai és esettanulmányok későbbi bővítési lépések. Az adatkezelési oldal `noindex`, ezért nincs a sitemapben.
+- Organization, WebSite, WebPage, CollectionPage, BreadcrumbList, OfferCatalog/Service, ItemList és a látható kérdésekhez igazodó FAQPage JSON-LD. Nem állítunk nem igazolt árakat, üzleti címet, értékeléseket vagy forgalmi eredményeket. A FAQ strukturált adat nem garantál Google-bővített találatot vagy AI-ajánlást.
+- Az OAI-SearchBot és a normál feltérképezők a nyilvános tartalmat elérhetik; az API-k nem feltérképezendő tartalmak. A robots.txt nem hozzáférés-védelem.
+- Opcionális keresőkonzol HTML-verifikáció: `GOOGLE_SITE_VERIFICATION` és `BING_SITE_VERIFICATION`; nem szükségesek, ha DNS TXT-vel igazoljuk a domaint. Nem telepítettünk követőszkriptet vagy sütit.
+- A helyi célzás, helyi vállalkozási Schema, pontos árak és teljesítményadatok csak jóváhagyott, valós üzleti információk alapján bővíthetők.
+
+### Élesítés utáni SEO ellenőrzés
+1. Vercel zöld deploy után ellenőrizd a kezdőlapot, a két áttekintő oldalt, a `robots.txt` és `sitemap.xml` fájlokat a www domainen.
+2. Google Search Console: Domain-tulajdonként `webdesignerstudio.hu` felvétele; a kijelzett TXT rekord hozzáadása a Rackhost DNS-kezelőjében a meglévő rekordok törlése nélkül. Ha URL-prefix tulajdont használsz, az legyen `https://www.webdesignerstudio.hu/`.
+3. Az ellenőrzött tulajdonhoz küldd be a `https://www.webdesignerstudio.hu/sitemap.xml` sitemapet. A 3 indexelhető oldalhoz kérj URL-ellenőrzést és szükség szerint indexelést. Az indexelés és az AI-ajánlás időpontja nem garantálható.
+4. Bing Webmaster Tools: webhely igazolása és ugyanazon sitemap beküldése.
+5. Ellenőrizd a Brevo éles tesztlevelet a postaládában. Nincs új kötelező Vercel-változó, a korábbi SMTP-kulcsokat nem kell módosítani.
+
+Hivatalos útmutatók:
+- https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- https://developers.openai.com/api/docs/bots

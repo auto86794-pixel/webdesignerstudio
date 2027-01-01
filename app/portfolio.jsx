@@ -53,7 +53,7 @@ export default function Portfolio() {
             </article>
           ))}
         </div>
-        <div className="portfolio-cta"><div><strong>Az Ön projektje lehet a következő.</strong><p>Beszéljük át, milyen digitális megoldásra van szüksége.</p></div><a className="btn" href="#kapcsolat">Ajánlatot kérek</a></div>
+        <div className="portfolio-cta"><div><strong>Az Ön projektje lehet a következő.</strong><p>Beszéljük át, milyen digitális megoldásra van szüksége.</p></div><div className="portfolio-cta-actions"><a className="btn secondary" href="/referenciak">Részletes referenciák</a><a className="btn" href="#kapcsolat">Ajánlatot kérek</a></div></div>
         <dialog ref={dialogRef} className="portfolio-dialog" aria-labelledby="project-dialog-title" onClose={onClose} onClick={e=>{if(e.target===e.currentTarget)closeProject();}}>
           <div className="dialog-inner">
             <div className="dialog-top">

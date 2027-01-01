@@ -1,5 +1,4 @@
+import { INDEXABLE_PATHS, absoluteUrl } from '../lib/site.mjs';
 export default function sitemap() {
-  return [
-    { url: 'https://webdesignerstudio.hu', changeFrequency: 'monthly', priority: 1 },
-  ];
+  return INDEXABLE_PATHS.map(path => ({ url: absoluteUrl(path) }));
 }

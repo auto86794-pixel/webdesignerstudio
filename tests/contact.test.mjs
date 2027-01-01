@@ -7,7 +7,7 @@ test('missing configuration disables contact',()=>assert.equal(getContactConfig(
 test('complete configuration enables contact',()=>assert.equal(getContactConfig(env).ready,true));
 test('incomplete privacy details disable contact',()=>assert.equal(getContactConfig({...env,CONTACT_CONTROLLER_ADDRESS:''}).ready,false));
 test('privacy approval is required',()=>assert.equal(getContactConfig({...env,CONTACT_PRIVACY_APPROVED:'false'}).ready,false));
-test('internal privacy link independent of stale URL',()=>{const c=getContactConfig({...env,CONTACT_PRIVACY_URL:'webdesignerstudio.hu'});assert.equal(c.ready,true);assert.equal(c.privacyLink,'/adatkezeles');assert.equal(c.privacyUrl,'https://webdesignerstudio.hu/adatkezeles');});
+test('internal privacy link independent of stale URL',()=>{const c=getContactConfig({...env,CONTACT_PRIVACY_URL:'webdesignerstudio.hu'});assert.equal(c.ready,true);assert.equal(c.privacyLink,'/adatkezeles');assert.equal(c.privacyUrl,'https://www.webdesignerstudio.hu/adatkezeles');});
 test('valid inquiry with optional empty phone',()=>assert.equal(validateContact(valid).value.email,valid.email));
 test('rejects invalid email',()=>assert.ok(validateContact({...valid,email:'invalid'}).error));
 test('rejects missing consent',()=>assert.ok(validateContact({...valid,consent:false}).error));
@@ -26,7 +26,7 @@ test('Brevo contract, approved sender, fixed recipient, reply-to, notice and mes
    assert.equal(body.replyTo.email,'teszt@example.com');
    assert.match(body.textContent,/Adatkezelési hozzájárulás/);
    assert.match(body.textContent,/Teszt projektleírás/);
-   assert.match(body.textContent,/https:\/\/webdesignerstudio\.hu\/adatkezeles/);
+   assert.match(body.textContent,/https:\/\/www\.webdesignerstudio\.hu\/adatkezeles/);
    return {status:201};
  });
  assert.equal(ok,true);
