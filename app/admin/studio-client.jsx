@@ -1,6 +1,6 @@
 'use client';
 import {useState,useEffect,useCallback} from 'react';
-import {STATUSES,DELIVERY} from '../../lib/studio-config.mjs';
+import {STATUSES,DELIVERY} from '../../lib/studio-shared.mjs';
 function Brand(){return <a className="studio-brand" href="/"><img src="/logo-w.svg" alt="" width="58" height="42"/><span>Webdesigner Studio<small>STUDIO MANAGEMENT</small></span></a>}
 const dateFormat=new Intl.DateTimeFormat('hu-HU',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Budapest'});
 export default function AdminClient({configured,initialAuth}){

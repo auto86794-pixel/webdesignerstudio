@@ -204,3 +204,13 @@ noindex jelölést kap; az adatokat csak hitelesített API-k szolgálják ki.
   A postaláda, exportok, mentések és szolgáltatói megőrzési idő külön kezelendők.
 * A tárolás utólag kikapcsolható, az adminban a régi rekordok továbbra is kezelhetők.
 
+
+## 1.8.1 – Admin konfiguráció javítása
+
+A konfiguráció az érték körüli szóközöket, idézőjeleket és a pontos változónév= előtagot
+automatikusan eltávolítja. A scrypt hash és a munkamenetkulcs biztonsági validációja megmarad.
+Hibás konfiguráció esetén a /admin betöltésekor a Vercel Runtime Logs
+[studio-config-1.8.1] sorában a három változó 'missing', 'invalid-format' vagy 'ok' állapota
+olvasható. A naplóban nincs titkos érték, a nyilvános oldal továbbra is általános üzenetet mutat.
+Ha újra generálod a jelszót, mindkét új értéket ugyanabból a futtatásból állítsd be.
+A DB és a Brevo változók módosítása, illetve új SQL nem szükséges.

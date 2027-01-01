@@ -16,3 +16,20 @@ test('disabled storage never invokes database',async()=>{const res=await deliver
 test('stored lead survives failed email and records failure',async()=>{let updated;const res=await deliverLead({}, {}, {storageEnabled:true,insertLead:async()=> 'id',setDelivery:async(...a)=>updated=a,sendContact:async()=>{throw Error()}});assert.deepEqual(res,{accepted:false,stored:true});assert.deepEqual(updated,['id','failed'])});
 test('email still works if database unavailable',async()=>{const res=await deliverLead({}, {}, {storageEnabled:true,insertLead:async()=>{throw Error()},setDelivery:()=>assert.fail(),sendContact:async()=>true});assert.deepEqual(res,{accepted:true,stored:false})});
 test('both channels failing returns failure',async()=>{const res=await deliverLead({}, {}, {storageEnabled:true,insertLead:async()=>{throw Error()},setDelivery:()=>assert.fail(),sendContact:async()=>false});assert.deepEqual(res,{accepted:false,stored:false})});
+test('copy-paste prefixes, surrounding quotes and whitespace preserve auth',async()=>{
+ const {studioDiagnostics}=await import('../lib/studio-config.mjs');
+ const formatted=Object.fromEntries(Object.entries(env).map(([k,v])=>[k,'  '+k+'="'+v+'"\n']));
+ assert.deepEqual(studioDiagnostics(formatted),{DATABASE_URL:'ok',STUDIO_ADMIN_PASSWORD_HASH:'ok',STUDIO_SESSION_SECRET:'ok'});
+ assert.equal(verifyPassword(password,formatted),true);
+ assert.equal(validSession(createSession(formatted),env),true);
+});
+test('diagnostics only return statuses, never values',async()=>{
+ const {studioDiagnostics}=await import('../lib/studio-config.mjs');
+ const result=studioDiagnostics({DATABASE_URL:'postgresql://',STUDIO_ADMIN_PASSWORD_HASH:'secret-bad',STUDIO_SESSION_SECRET:''});
+ assert.deepEqual(result,{DATABASE_URL:'invalid-format',STUDIO_ADMIN_PASSWORD_HASH:'invalid-format',STUDIO_SESSION_SECRET:'missing'});
+ assert.ok(!JSON.stringify(result).includes('secret-bad'));
+});
+test('invalid format never enables login',()=>{
+ assert.equal(studioConfig({...env,STUDIO_ADMIN_PASSWORD_HASH:'password'}).adminReady,false);
+ assert.equal(studioConfig({...env,STUDIO_SESSION_SECRET:'a'.repeat(63)}).adminReady,false);
+});
