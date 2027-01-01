@@ -1,4 +1,4 @@
-# Webdesigner Studio 1.6.0
+# Webdesigner Studio 1.7.0
 
 Reszponzív Next.js webapp, éles domain: https://www.webdesignerstudio.hu.
 - Next.js 16.2.12, React 19.3.1, Node 24 LTS.
@@ -12,7 +12,7 @@ Reszponzív Next.js webapp, éles domain: https://www.webdesignerstudio.hu.
 A ZIP-et csomagold ki a meglévő projektmappába felülírással, majd CMD:
 ```cmd
 git add .
-git commit -m "Webdesigner Studio 1.6.0 - Premium esettanulmanyok"
+git commit -m "Webdesigner Studio 1.7.0 - Szakmai tudastar"
 git push
 ```
 A Vercel automatikusan deployol. A project Settings → Domains részében ellenőrizd a **webdesignerstudio.hu** egyéni domaint; az adott projekthez mutatott DNS rekordokat a domain-szolgáltatónál add meg. Az elsődleges domain a www.webdesignerstudio.hu; a www nélküli domain erre irányít át (308). Ne töröld a levelezési rekordokat. A domain DNS- és HTTPS-ellenőrzése külön lépés.
@@ -144,3 +144,16 @@ Három új, önálló statikus oldal:
 Mindegyik egyedi címmel, leírással, canonical URL-lel, a meglévő valódi referenciafotóval, háromszintű morzsamenüvel, Article/CreativeWork és látható FAQ JSON-LD-vel rendelkezik. A főoldali galéria, a modal, a referencia-áttekintő és a kapcsolódó szolgáltatások közvetlenül elérhetővé teszik az esettanulmányokat. A korábbi külső élő hivatkozások, szűrők, eredeti #anchor URL-ek, főcím és a kapcsolati űrlap megmaradtak. A tartalomban nem szerepel nem igazolt ügyfélvélemény, teljesítménymutató, bevétel vagy eredmény; AutoDealerCRM esetében a nyilvános termékoldalt mutatjuk be, nem a belső CRM-et.
 
 A sitemap immár tíz indexelhető URL-t tartalmaz; a meglévő Search Console tulajdon, sitemap URL és DNS-beállítások változatlanok. Élesítés után ellenőrizendő a három új URL, az OG metaadat, a mobilos megjelenés és az indexelési állapot. Az organikus helyezés és az AI-ajánlás nem garantálható. Nincs új Vercel-változó, adatbázis vagy e-mail konfiguráció.
+
+
+## 1.7.0 – Szakmai tudástár
+Új /tudastar áttekintő, öt statikusan előállított szakmai cikk:
+- /tudastar/mennyibe-kerul-egy-ceges-weboldal
+- /tudastar/weboldal-vagy-webalkalmazas
+- /tudastar/hogyan-szerezhet-tobb-ugyfelet-egy-weboldal
+- /tudastar/seo-es-geo-kulonbseg
+- /tudastar/hogyan-valasszunk-weboldalkeszitot
+
+A kezdőlap, a navigáció és a lábléc elvezet a tudástárhoz. A cikkekből és a szolgáltatásokról kapcsolódó hivatkozások vezetnek egymásra, valamint valódi esettanulmányokra. Minden cikk külön title, description, canonical, Open Graph article, BlogPosting, morzsamenü és a látható kérdésekhez igazodó FAQ JSON-LD-t kap. A SEO/GEO cikk hivatalos Google és OpenAI dokumentációs hivatkozásokat tartalmaz. Az árakról szóló anyag nem tartalmaz nem jóváhagyott árlistát; nincs kitalált forgalmi eredmény vagy helyezési garancia. A cikkek statikusak: szerkesztés a lib/articles.mjs fájlban, majd Git–Vercel deploy. Dátumot nem állítunk a strukturált adatokban a tényleges publikáció igazolása nélkül.
+
+A sitemap immár 16 indexelhető URL-t tartalmaz; a meglévő Search Console tulajdon és sitemap URL változatlan. Az eddigi 10 URL, a főcím, a prémium arculat, a három referencia, az adatkezelés és SMTP-konfiguráció megmarad. Nincs új Vercel-változó, adatbázis, követőkód vagy DNS-módosítás.

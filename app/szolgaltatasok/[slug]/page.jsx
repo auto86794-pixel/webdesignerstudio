@@ -3,6 +3,7 @@ import ContentShell from '../../content-shell';
 import JsonLd from '../../json-ld';
 import { servicePages, findServicePage, servicePath } from '../../../lib/service-pages.mjs';
 import { pageMetadata, serviceGraph } from '../../../lib/seo.mjs';
+import { articles, articlePath } from '../../../lib/articles.mjs';
 import { projects } from '../../../lib/portfolio.mjs';
 
 export const dynamicParams = false;
@@ -39,7 +40,7 @@ export default async function ServiceDetailPage({ params }) {
       <div className="section-heading"><h2>Gyakori kérdések</h2></div>
       <div className="faq-list">{s.faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
     </div></section>
-    <section className="section related-services"><div className="wrap">
+    <section className="section related-services"><div className="wrap"><div className="section-heading"><h2>Kapcsolódó szakmai cikkek</h2></div><div className="service-quick-links">{articles.filter(a=>a.services.includes(s.id)).map(a=><a href={articlePath(a.id)} key={a.id}>{a.title}<span aria-hidden="true"> →</span></a>)}</div></div></section><section className="section related-services"><div className="wrap">
       <div className="section-heading"><h2>Kapcsolódó szolgáltatások</h2></div>
       <div className="service-quick-links">{servicePages.filter(p=>p.id!==s.id).map(p => <a href={servicePath(p.id)} key={p.id}>{p.name}<span aria-hidden="true"> →</span></a>)}<a href="/szolgaltatasok#weboldal-megujitas">Meglévő weboldal megújítása<span aria-hidden="true"> →</span></a></div>
     </div></section>
