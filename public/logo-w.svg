@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="220 278 710 420" role="img" aria-label="Webdesigner Studio W">
  <defs>
-  <linearGradient id="left" x1="0" y1="0.05" x2="0.9" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#02c6ed"/><stop offset=".46" stop-color="#0698f3"/><stop offset="1" stop-color="#0036af"/></linearGradient>
-  <linearGradient id="right" x1=".8" y1=".1" x2=".15" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8606aa"/><stop offset=".48" stop-color="#5919b9"/><stop offset="1" stop-color="#27278e"/></linearGradient>
-  <linearGradient id="middle" x1="0" y1=".1" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0868f2"/><stop offset=".43" stop-color="#042292"/><stop offset="1" stop-color="#354bff"/></linearGradient>
-  <linearGradient id="sweep" x1=".25" y1=".05" x2=".55" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#04aafa"/><stop offset=".47" stop-color="#076dE2"/><stop offset="1" stop-color="#003ba9"/></linearGradient>
-  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#03caf1"/><stop offset=".7" stop-color="#039bf4"/><stop offset="1" stop-color="#0e68ce"/></linearGradient>
+  <linearGradient id="left" x1="0" y1="0.05" x2="0.9" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#86a287"/><stop offset=".46" stop-color="#3e7254"/><stop offset="1" stop-color="#173a2d"/></linearGradient>
+  <linearGradient id="right" x1=".8" y1=".1" x2=".15" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#82a287"/><stop offset=".48" stop-color="#3c6b50"/><stop offset="1" stop-color="#173a2d"/></linearGradient>
+  <linearGradient id="middle" x1="0" y1=".1" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#538467"/><stop offset=".43" stop-color="#234833"/><stop offset="1" stop-color="#437352"/></linearGradient>
+  <linearGradient id="sweep" x1=".25" y1=".05" x2=".55" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ddc18d"/><stop offset=".47" stop-color="#b68e4d"/><stop offset="1" stop-color="#7a5a2c"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f0dfa9"/><stop offset=".7" stop-color="#d0b170"/><stop offset="1" stop-color="#a17b36"/></linearGradient>
  </defs>
  <!-- Back leg of the W -->
  <path d="M701 549 780 403C800 366 836 352 865 364C897 378 910 405 893 435L778 653C765 680 730 690 702 679L659 660Z" fill="url(#right)"/>
  <!-- Central diagonal -->
  <path d="M534 382C559 359 594 364 617 389L774 649C759 674 732 685 704 682C675 681 655 665 639 643L529 454C510 428 515 402 534 382Z" fill="url(#middle)"/>
- <!-- Cyan-to-blue left diagonal -->
+ <!-- Forest-green left diagonal -->
  <path d="M242 337C256 318 278 309 299 310C329 310 354 327 371 358L469 540 421 642 376 655C369 647 361 633 355 621L240 394C228 371 228 352 242 337Z" fill="url(#left)"/>
  <!-- Continuous forward swoosh forms the central left upstroke -->
  <path d="M374 650C467 509 575 399 703 344C777 312 850 287 914 292C822 332 751 382 681 441C616 495 560 564 515 632C495 662 477 678 443 683C414 685 391 674 374 650Z" fill="url(#sweep)"/>

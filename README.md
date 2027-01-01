@@ -1,8 +1,8 @@
-# Webdesigner Studio 1.2.0
+# Webdesigner Studio 1.3.0
 
 Reszponzív Next.js webapp, éles domain: https://webdesignerstudio.hu.
 - Next.js 16.2.12, React 19.3.1, Node 24 LTS.
-- A már működő dizájn, W-logó és Facebook-kapcsolat változatlan.
+- Prémium mélyzöld–bézs–arany arculat, megújult W-logó és megosztási kép; Facebook-kapcsolat változatlan.
 - Az ajánlatkérő űrlap Brevo tranzakciós e-mailt használ; adatbázis nem szükséges.
 - Javított domain: canonical, OG / megosztási kép, JSON-LD, sitemap, robots, lábléc és e-mailszöveg.
 - Saját adatkezelési aloldal: /adatkezeles.
@@ -12,7 +12,7 @@ Reszponzív Next.js webapp, éles domain: https://webdesignerstudio.hu.
 A ZIP-et csomagold ki a meglévő projektmappába felülírással, majd CMD:
 ```cmd
 git add .
-git commit -m "Webdesigner Studio 1.2.0 - referenciak"
+git commit -m "Webdesigner Studio 1.3.0 - premium arculat"
 git push
 ```
 A Vercel automatikusan deployol. A project Settings → Domains részében ellenőrizd a **webdesignerstudio.hu** egyéni domaint; az adott projekthez mutatott DNS rekordokat a domain-szolgáltatónál add meg. A www.webdesignerstudio.hu opcionálisan átirányítható a fő domainre. Ne töröld a levelezési rekordokat. A domain DNS- és HTTPS-ellenőrzése külön lépés.
@@ -70,3 +70,10 @@ Három jóváhagyott projekt: TravelVia, AutoDealerCRM, TortaAI. A borítóképe
 - Tartalom: lib/portfolio.mjs
 - Felület: app/portfolio.jsx
 - Képek: public/references/
+
+## 1.3.0 – Prémium arculat
+
+- A jóváhagyott demó színvilága a teljes főoldalon, a referenciaablakokon, az ajánlatkérőn és az adatkezelési aloldalon.
+- Az egységes W-embléma, favicon és közösségi megosztási kép.
+- A három valódi referenciakép, a szűrők, a kinagyítás, az e-mail-tervezet, a Facebook-link és a korábbi konfiguráció változatlan.
+- Nem szükséges új környezeti változó vagy adatbázis.

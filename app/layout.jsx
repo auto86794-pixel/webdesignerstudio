@@ -30,7 +30,7 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport = { themeColor: '#08214c' };
+export const viewport = { themeColor: '#163a2d' };
 
 const structuredData = {
   '@context': 'https://schema.org',
