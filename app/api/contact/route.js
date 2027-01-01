@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto';
 import { getContactConfig, validateContact, sendContact } from '../../../lib/contact.mjs';
 
+import { studioConfig } from '../../../lib/studio-config.mjs';
+import { insertLead, setDelivery } from '../../../lib/studio-db.mjs';
+import { deliverLead } from '../../../lib/studio-intake.mjs';
+
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 45;
@@ -46,11 +50,7 @@ export async function POST(request) {
   } catch { return reply(400, 'Érvénytelen adatok.'); }
   const validated = validateContact(raw);
   if (validated.error) return reply(400, validated.error);
-  try {
-    const accepted = await sendContact(validated.value, config);
-    if (!accepted) return reply(502, 'Az üzenetet nem sikerült elküldeni. Kérjük, próbálkozzon újra vagy írjon közvetlenül e-mailt.');
-    return reply(200, 'Köszönjük! Az ajánlatkérést elküldtük. Hamarosan felvesszük Önnel a kapcsolatot.', true);
-  } catch {
-    return reply(502, 'Az üzenetet nem sikerült elküldeni. Kérjük, próbálkozzon újra vagy írjon közvetlenül e-mailt.');
-  }
+  const {accepted,stored} = await deliverLead(validated.value, config, {storageEnabled:studioConfig().storageEnabled,insertLead,setDelivery,sendContact});
+  if (accepted || stored) return reply(200, 'Köszönjük! Az ajánlatkérés megérkezett. Hamarosan felvesszük Önnel a kapcsolatot.', true);
+  return reply(502, 'Az üzenetet nem sikerült elküldeni. Kérjük, próbálkozzon újra vagy írjon közvetlenül e-mailt.');
 }

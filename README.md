@@ -157,3 +157,50 @@ A sitemap immár tíz indexelhető URL-t tartalmaz; a meglévő Search Console t
 A kezdőlap, a navigáció és a lábléc elvezet a tudástárhoz. A cikkekből és a szolgáltatásokról kapcsolódó hivatkozások vezetnek egymásra, valamint valódi esettanulmányokra. Minden cikk külön title, description, canonical, Open Graph article, BlogPosting, morzsamenü és a látható kérdésekhez igazodó FAQ JSON-LD-t kap. A SEO/GEO cikk hivatalos Google és OpenAI dokumentációs hivatkozásokat tartalmaz. Az árakról szóló anyag nem tartalmaz nem jóváhagyott árlistát; nincs kitalált forgalmi eredmény vagy helyezési garancia. A cikkek statikusak: szerkesztés a lib/articles.mjs fájlban, majd Git–Vercel deploy. Dátumot nem állítunk a strukturált adatokban a tényleges publikáció igazolása nélkül.
 
 A sitemap immár 16 indexelhető URL-t tartalmaz; a meglévő Search Console tulajdon és sitemap URL változatlan. Az eddigi 10 URL, a főcím, a prémium arculat, a három referencia, az adatkezelés és SMTP-konfiguráció megmarad. Nincs új Vercel-változó, adatbázis, követőkód vagy DNS-módosítás.
+
+## 1.8.0 – Studio Management
+
+A publikus oldal, a 16 sitemap URL és a működő Brevo-konfiguráció változatlan.
+Az új admin a /admin címen érhető el. Nem része a sitemapnek, nincs nyilvános navigációs linkje,
+noindex jelölést kap; az adatokat csak hitelesített API-k szolgálják ki.
+
+### Telepítés
+
+1. A Neon külön webdesigner-studio projektjében futtasd a db/001-studio-management.sql fájlt
+   (először tesztágon; a meglévő projekteket nem kell módosítani).
+2. A Neon Connect felületén válaszd ki az új projektet, a production ágat és a neondb adatbázist.
+   A Vercel webdesigner-studio projekt Production környezetében add meg a DATABASE_URL
+   változót a Neon pooled kapcsolati URL-jével. Ne másold be nyilvános chatbe vagy Gitbe.
+3. CMD a projekt mappájában: node scripts/studio-credentials.mjs
+   A program egy véletlen jelszót ad (mentsd jelszókezelőbe) és két külön Vercel értéket:
+   STUDIO_ADMIN_PASSWORD_HASH és STUDIO_SESSION_SECRET. A változó neve előtti = jelet ne másold
+   az értékbe. Ezek csak szerveroldali Production változók, ne NEXT_PUBLIC_ előtaggal.
+4. Új deploy után nyisd meg a https://www.webdesignerstudio.hu/admin oldalt, jelentkezz be.
+   A tárolás még kikapcsolt állapotban marad. Teszteld az üres listát és kijelentkezést.
+5. Új érdeklődők adatbázisos tárolása előtt ellenőrizd a Neon adatfeldolgozási szerződést,
+   tényleges régiót/adattovábbítási feltételeket, megőrzési időt és törlési folyamatot.
+   A LEAD_STORAGE_NOTICE publikus adatkezelési kiegészítésbe írd a tényleges adatokat,
+   a kapcsolódó CONTACT_RETENTION és CONTACT_TRANSFER_NOTICE értékeket is ellenőrizd.
+   Csak ezt követően LEAD_PRIVACY_APPROVED=true és LEAD_STORAGE_ENABLED=true, majd redeploy.
+6. Végezz saját, kitalált tesztadatokkal ajánlatkérést, ellenőrizd az e-mailt és az admin listát,
+   majd töröld a próbarekordot és próba e-mailt. Korábbi e-mailek nem kerülnek automatikusan
+   az adatbázisba.
+
+### Üzemeltetés
+
+* Admin: globális 20 belépési kísérlet / 10 perc, adatbázisban személyazonosító nélkül,
+  8 órás aláírt HttpOnly/SameSite Strict cookie; élesben Secure. A jelszó vagy a titok
+  megváltoztatása minden korábbi munkamenetet érvénytelenít.
+* Új érdeklődő tárolásakor, ha a Brevo sikertelen, a rögzített érdeklődő megmarad,
+  és az adminban sikertelen e-mail állapot jelenik meg. Ha a DB sikertelen, de a Brevo
+  befogadta az e-mailt, az ajánlatkérés sikeres, kizárólag a postaládában lesz elérhető.
+  Mindkettő hibája esetén az űrlap hibát jelez. Nincs automatikus újraküldés.
+* A Brevo befogadás nem kézbesítési bizonyíték. A 'Nem igazolt' státusz azt jelenti,
+  hogy az e-mail eredménye nem került rögzítésre.
+* A jelszót ne oszd meg, az exportot személyes adatként kezeld. A CSV szűrt, legfeljebb
+  5000 találatot exportál (nagyobb lista esetén szűkítsd a keresést).
+* A megőrzési határidőt az üzemeltetőnek kell betartania: a részleteknél végleges,
+  megerősítést igénylő törlés elérhető; nincs ütemezett automatikus törlés ebben a verzióban.
+  A postaláda, exportok, mentések és szolgáltatói megőrzési idő külön kezelendők.
+* A tárolás utólag kikapcsolható, az adminban a régi rekordok továbbra is kezelhetők.
+

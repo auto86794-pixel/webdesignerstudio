@@ -1,3 +1,4 @@
+import { studioConfig } from '../../lib/studio-config.mjs';
 import { getPrivacyConfig } from '../../lib/privacy.mjs';
 import { getContactMode } from '../../lib/contact-mode.mjs';
 
@@ -9,6 +10,7 @@ export const metadata = pageMetadata({ path: '/adatkezeles', title: 'Adatkezelé
 export default function PrivacyPage() {
   const c = getPrivacyConfig();
   const mode = getContactMode();
+  const studio = studioConfig();
   return (
     <>
       <header className="header"><div className="wrap"><a className="brand" href="/" aria-label="Webdesigner Studio kezdőlap"><img className="brand-mark" src="/logo-w.svg" alt="" width="68" height="44"/><span><strong>Web<span className="brand-accent">designer</span></strong><small>STUDIO</small></span></a><a className="btn secondary" href="/#kapcsolat">Vissza az ajánlatkéréshez</a></div></header>
@@ -30,8 +32,8 @@ export default function PrivacyPage() {
                 <ul><li>Név és e-mail-cím.</li><li>Telefonszám, ha a kitöltő megadja.</li><li>Projekt típusa és az üzenetben megadott részletek.</li>{mode === 'brevo' ? <li>A hozzájárulás megjelölése, a beküldés ideje és a tájékoztató címe.</li> : <li>Az e-mail feladója, tárgya, elküldési ideje és az üzenetben szereplő egyéb, önként megadott adatok.</li>}</ul>
                 <p>Az adatközlés önkéntes, nem jogszabályi vagy szerződéses kötelezettség. A kötelező mezők nélkül az űrlap nem továbbítható. Kérjük, ne adjon meg különleges személyes adatot vagy bizalmas belépési adatot a projektleírásban.</p>
                 <h2>4. A továbbítás és a címzettek</h2>
-                {mode === 'email' ? <p>Az e-mail-tervezet elkészítésekor az alkalmazás nem továbbítja az adatokat a szerverre. A látogató saját levelezőszolgáltatója és az adatkezelő levelezőszolgáltatója az elküldött e-mail kézbesítésében vesz részt. A Vercel tárhelyszolgáltató a webhely működéséhez szükséges műszaki naplókat kezelheti. A Brevo automatikus küldése jelenleg nincs használatban.</p> : <p>Az alkalmazás a megadott adatokat tranzakciós e-mail formájában, a Brevo e-mail-küldő szolgáltatásán keresztül továbbítja az adatkezelő által kijelölt postaládába. Az alkalmazás nem menti az ajánlatkéréseket külön adatbázisba. A Vercel tárhelyszolgáltató, a Brevo tranzakciós e-mail szolgáltató és az adatkezelő levelezési szolgáltatója a szolgáltatások teljesítéséhez szükséges mértékben kezelhet adatokat és műszaki naplókat.</p>}
-                <p className="preserve-lines">{c.transfers}</p>
+                {mode === 'email' ? <p>Az e-mail-tervezet elkészítésekor az alkalmazás nem továbbítja az adatokat a szerverre. A látogató saját levelezőszolgáltatója és az adatkezelő levelezőszolgáltatója az elküldött e-mail kézbesítésében vesz részt. A Vercel tárhelyszolgáltató a webhely működéséhez szükséges műszaki naplókat kezelheti. A Brevo automatikus küldése jelenleg nincs használatban.</p> : <p>Az alkalmazás a megadott adatokat tranzakciós e-mail formájában, a Brevo e-mail-küldő szolgáltatásán keresztül továbbítja az adatkezelő által kijelölt postaládába. {studio.storageEnabled ? 'Az ajánlatkérés adatait a Neon adatbázisban is tároljuk, a beérkezett megkeresések nyomon követése, státuszkezelése és megválaszolása céljából. A hozzáférés védett, kizárólag az arra jogosult üzemeltető részére biztosított.' : 'Az alkalmazás jelenleg nem menti az új ajánlatkéréseket külön adatbázisba.'} A Vercel tárhelyszolgáltató, a Brevo tranzakciós e-mail szolgáltató és az adatkezelő levelezési szolgáltatója a szolgáltatások teljesítéséhez szükséges mértékben kezelhet adatokat és műszaki naplókat.</p>}
+                <p className="preserve-lines">{c.transfers}</p>{studio.notice && <p className="preserve-lines">{studio.notice}</p>}
                 <h2>5. Megőrzés és biztonság</h2>
                 <p className="preserve-lines">{c.retention}</p>
                 {mode === 'email' ? <p>A tervezetet az oldal nem menti adatbázisba, és automatikusan nem küldi el. Az adatkezelő felel a beérkezett e-mailek megőrzéséért és a szolgáltatói naplók megfelelő megőrzési beállításaiért.</p> : <p>A webes űrlap a visszaélések korlátozásához átmeneti technikai azonosítót használ (hash-elt IP-adat, 10 perces korlátozási időablak az alkalmazáspéldány memóriájában; a lejárt bejegyzéseket a következő kéréskor törli). A levelezési hitelesítő adatok szerveroldaliak; az adatokat a szolgáltatók titkosított HTTPS- vagy SMTP/TLS-kapcsolaton továbbítják. Az adatkezelő felel a postaláda és a szolgáltatói naplók megfelelő megőrzési beállításaiért.</p>}
