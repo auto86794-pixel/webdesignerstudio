@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateProject,validateTask,isOverdue,taskOverdue,progress} from '../lib/studio-project.mjs';
+const id='12345678-0000-4000-8000-000000000001';
+const project={title:' Teszt projekt ',note:'',startDate:'2027-01-02',dueDate:'2027-02-01',status:'planned',offerId:id};
+test('project creation validates and trims',()=>assert.deepEqual(validateProject(project,true),{title:'Teszt projekt',note:'',startDate:'2027-01-02',dueDate:'2027-02-01',status:'planned',offerId:id}));
+test('project rejects invalid dates, reversed dates and invalid offer',()=>{for(const x of [{dueDate:'2027-02-30'},{startDate:'2027-03-01'},{offerId:'x'},{status:'bad'},{title:' '},{note:'x'.repeat(1501)}])assert.equal(validateProject({...project,...x},true),null);});
+test('dates optional and edit does not alter source offer',()=>{const v=validateProject({...project,startDate:'',dueDate:''});assert.equal(v.startDate,null);assert.equal(v.dueDate,null);assert.equal('offerId' in v,false);});
+const task={title:' Átadás ',kind:'milestone',status:'todo',dueDate:'2027-02-01',projectId:id};
+test('task validation supports milestone and task',()=>{assert.equal(validateTask(task).title,'Átadás');assert.equal(validateTask({...task,kind:'task',status:'done'}).kind,'task');});
+test('task rejects invalid values',()=>{for(const x of [{projectId:'x'},{kind:'other'},{status:'bad'},{title:''},{dueDate:'2027-13-01'}])assert.equal(validateTask({...task,...x}),null);});
+test('progress counts completed work items, not money',()=>{assert.equal(progress(0,0),0);assert.equal(progress('2','3'),67);assert.equal(progress(4,4),100);});
+test('overdue date is strictly before today and open only',()=>{assert.equal(isOverdue({status:'active',due_date:'2027-01-01'},'2027-01-02'),true);assert.equal(isOverdue({status:'completed',due_date:'2027-01-01'},'2027-01-02'),false);assert.equal(isOverdue({status:'active',due_date:'2027-01-02'},'2027-01-02'),false);assert.equal(taskOverdue({status:'done',due_date:'2027-01-01'},'2027-01-02'),false);assert.equal(taskOverdue({status:'todo',due_date:'2027-01-01'},'2027-01-02'),true);});

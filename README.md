@@ -241,3 +241,11 @@ beállításokkal történik. Nem igazolt küldés esetén nincs automatikus ism
 A kézzel elküldött ajánlat, elfogadás és elutasítás kézi státusz. Az ajánlat PDF-ként is letölthető.
 Az érdeklődő törlése a hozzá kapcsolt ajánlatokat is törli; az exportált PDF és e-mail külön kezelendő.
 Az ajánlatlista a legutóbbi 100 rekordot, az érdeklődőkereső legfeljebb 100 találatot mutat.
+
+## 2.1.0 – Projektmenedzsment
+
+Telepítés előtt a `db/004-studio-projects.sql` migráció futtatandó (csak új táblák és indexek). Új környezeti változó nincs. Az adminban a **Projektek** menüpontból vagy egy elfogadott ajánlatból nyitható meg. Egy ajánlathoz egy projekt, adatbázis-szintű egyedi kulccsal. A meglévő ajánlatok és érdeklődők változatlanok.
+
+A feladatok és mérföldkövek állapota, a projekt státusza, kezdése és határideje manuálisan módosítható. A készültség a befejezett feladatok és mérföldkövek aránya; nem munkaidő vagy pénzügyi teljesítés. A projekt állapota nem változik automatikusan, nincsenek automatikus értesítések. A lejárt szűrő a nyitott projekt vagy a nem kész feladat lejárt határidejét mutatja. A lista kereshető, legfeljebb 100 találatot mutat.
+
+Adatmegőrzés: érdeklődő vagy hozzá tartozó ajánlat törlése a projektet és minden feladatát is törli. Projekt törlésekor az ajánlat megmarad. A 90 napos CRM felülvizsgálati logika változatlan, manuálisan felülvizsgálandó, különös tekintettel a folyamatban lévő projektekre; az üzemeltető ellenőrizze a szerződéses és adatmegőrzési feltételeket. A tájékoztató az új modulra kiegészítve, az új beküldések tájékoztató-verziója 2.1.0, a régebbi verziók megmaradnak.
