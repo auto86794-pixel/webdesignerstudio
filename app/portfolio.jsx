@@ -48,6 +48,7 @@ export default function Portfolio() {
                 <p>{project.description}</p>
                 <div className="project-tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
                 <button className="btn secondary" type="button" onClick={e=>openProject(project,e)}>Projektbemutató</button>
+                <a className="project-case-link" href={'/referenciak/' + project.id}>Esettanulmány: {project.name} <span aria-hidden="true">→</span></a>
                 <a className="project-live-link" href={project.url} target="_blank" rel="noopener noreferrer">{project.linkLabel}</a>
               </div>
             </article>
@@ -62,7 +63,7 @@ export default function Portfolio() {
             </div>
             {selected && <>
               <div className="dialog-visual"><img src={selected.image} alt={selected.imageAlt} width={selected.width} height={selected.height}/></div>
-              <div className="dialog-detail"><p>{selected.detail}</p><ul>{selected.features.map(feature=><li key={feature}>{feature}</li>)}</ul><a className="btn" href={selected.url} target="_blank" rel="noopener noreferrer">Élő weboldal megnyitása</a></div>
+              <div className="dialog-detail"><p>{selected.detail}</p><ul>{selected.features.map(feature=><li key={feature}>{feature}</li>)}</ul><div className="case-actions"><a className="btn secondary" href={'/referenciak/' + selected.id}>Részletes esettanulmány</a><a className="btn" href={selected.url} target="_blank" rel="noopener noreferrer">Élő weboldal megnyitása</a></div></div>
               <p className="dialog-note">Valódi képernyőkép a nyilvános kezdőlapról. Az aktuális felület az élő weboldalon megtekinthető.</p>
             </>}
           </div>

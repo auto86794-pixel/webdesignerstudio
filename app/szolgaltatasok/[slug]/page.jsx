@@ -33,7 +33,7 @@ export default async function ServiceDetailPage({ params }) {
     </div></section>
     {refs.length > 0 && <section className="section portfolio"><div className="wrap">
       <div className="section-heading"><h2>Kapcsolódó referenciák</h2><p>{s.refIntro}</p></div>
-      <div className="service-detail-grid">{refs.map(p => <article className="card service-detail" key={p.id}><a href={'/referenciak#' + p.id} className="reference-image" aria-label={p.name + ' referencia megtekintése'}><img src={p.image} alt={p.imageAlt} width={p.width} height={p.height} loading="lazy" decoding="async"/></a><h3>{p.name}</h3><p>{p.detail}</p><a href={'/referenciak#' + p.id} className="text-link">Referencia megtekintése</a></article>)}</div>
+      <div className="service-detail-grid">{refs.map(p => <article className="card service-detail" key={p.id}><a href={'/referenciak/' + p.id} className="reference-image" aria-label={p.name + ' referencia megtekintése'}><img src={p.image} alt={p.imageAlt} width={p.width} height={p.height} loading="lazy" decoding="async"/></a><h3>{p.name}</h3><p>{p.detail}</p><a href={'/referenciak/' + p.id} className="text-link">Esettanulmány megtekintése</a></article>)}</div>
     </div></section>}
     <section className="section" id="gyik"><div className="wrap faq">
       <div className="section-heading"><h2>Gyakori kérdések</h2></div>

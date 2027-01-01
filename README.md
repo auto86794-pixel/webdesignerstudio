@@ -1,4 +1,4 @@
-# Webdesigner Studio 1.5.0
+# Webdesigner Studio 1.6.0
 
 Reszponzív Next.js webapp, éles domain: https://www.webdesignerstudio.hu.
 - Next.js 16.2.12, React 19.3.1, Node 24 LTS.
@@ -12,7 +12,7 @@ Reszponzív Next.js webapp, éles domain: https://www.webdesignerstudio.hu.
 A ZIP-et csomagold ki a meglévő projektmappába felülírással, majd CMD:
 ```cmd
 git add .
-git commit -m "Webdesigner Studio 1.5.0 - SEO GEO Plus"
+git commit -m "Webdesigner Studio 1.6.0 - Premium esettanulmanyok"
 git push
 ```
 A Vercel automatikusan deployol. A project Settings → Domains részében ellenőrizd a **webdesignerstudio.hu** egyéni domaint; az adott projekthez mutatott DNS rekordokat a domain-szolgáltatónál add meg. Az elsődleges domain a www.webdesignerstudio.hu; a www nélküli domain erre irányít át (308). Ne töröld a levelezési rekordokat. A domain DNS- és HTTPS-ellenőrzése külön lépés.
@@ -133,3 +133,14 @@ Négy új, statikusan előállított, önálló szolgáltatási oldal:
 Mindegyik önálló címet, leírást, canonical URL-t, Open Graph metaadatot, háromszintű morzsamenüt, Service és látható FAQ JSON-LD-t, saját szakmai tartalmat és ajánlatkérési hivatkozást kapott. A kezdőlapról, az áttekintőről és egymásról is elérhetők. A meglévő weboldal-megújítás szolgáltatás továbbra is szerepel az áttekintőben. A SEO/GEO szolgáltatás külön szerepel a katalógusban. Az ajánlatkérőben SEO/GEO érdeklődésnél az Egyéb projekttípus választható.
 
 A sitemap hét nyilvános canonical URL-t tartalmaz; a meglévő három nem változott. A Search Console-ban a már beküldött sitemap URL-je változatlan, nincs szükség új domainigazolásra. A négy új URL-t a deploy után ellenőrizzük, szükség szerint indexelést kérünk. Nem garantálunk találati helyezést vagy AI-ajánlást. Az adatkezelés noindex, a Brevo SMTP, az API, az űrlap és a referenciák változatlanok. Nem kell új Vercel-változó, adatbázis vagy DNS-rekord.
+
+
+## 1.6.0 – Prémium referencia-esettanulmányok
+Három új, önálló statikus oldal:
+- /referenciak/travelvia
+- /referenciak/autodealercrm
+- /referenciak/tortaai
+
+Mindegyik egyedi címmel, leírással, canonical URL-lel, a meglévő valódi referenciafotóval, háromszintű morzsamenüvel, Article/CreativeWork és látható FAQ JSON-LD-vel rendelkezik. A főoldali galéria, a modal, a referencia-áttekintő és a kapcsolódó szolgáltatások közvetlenül elérhetővé teszik az esettanulmányokat. A korábbi külső élő hivatkozások, szűrők, eredeti #anchor URL-ek, főcím és a kapcsolati űrlap megmaradtak. A tartalomban nem szerepel nem igazolt ügyfélvélemény, teljesítménymutató, bevétel vagy eredmény; AutoDealerCRM esetében a nyilvános termékoldalt mutatjuk be, nem a belső CRM-et.
+
+A sitemap immár tíz indexelhető URL-t tartalmaz; a meglévő Search Console tulajdon, sitemap URL és DNS-beállítások változatlanok. Élesítés után ellenőrizendő a három új URL, az OG metaadat, a mobilos megjelenés és az indexelési állapot. Az organikus helyezés és az AI-ajánlás nem garantálható. Nincs új Vercel-változó, adatbázis vagy e-mail konfiguráció.
