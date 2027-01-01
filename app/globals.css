@@ -88,3 +88,13 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,t
 .hero h1{overflow-wrap:break-word}
 @media(max-width:900px){.portfolio-cta{align-items:flex-start;flex-wrap:wrap}.reference-detail{gap:20px}}
 @media(max-width:700px){.content-hero{padding:30px 0 40px}.content-hero h1{font-size:36px}.content-hero .actions{flex-wrap:wrap}.service-detail-grid,.reference-detail{grid-template-columns:1fr}.service-detail-grid{gap:14px}.reference-detail{gap:18px}.portfolio-cta-actions{width:100%;flex-direction:column;align-items:stretch}.portfolio-cta-actions .btn{width:100%}.hero h1{font-size:clamp(37px,10.5vw,48px)}}
+
+/* 1.5.0 – szolgáltatási részletek, a meglévő prémium arculattal. */
+.service-quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.service-quick-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:11px;padding:15px 19px;background:var(--paper);color:var(--green);font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.service-quick-links a:hover{background:var(--cream);border-color:#b9ae93}
+.service-quick-links a span{color:var(--gold-dark);font-size:20px;flex-shrink:0}
+.service-scope{margin-top:24px;padding:25px;border:1px solid var(--line);border-radius:14px;background:var(--cream);color:var(--ink)}
+.service-scope h3{margin:0 0 10px;font-size:21px}.service-scope p{margin:0;max-width:85ch;line-height:1.65;color:var(--muted)}
+.related-services{padding-top:0}.service-detail .reference-image{aspect-ratio:1.55}.service-detail .reference-image img{height:100%;object-fit:cover;object-position:top}
+@media(max-width:700px){.service-quick-links{grid-template-columns:1fr;gap:10px}.service-scope{padding:20px}.service-quick-links a{padding:13px 15px}}

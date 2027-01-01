@@ -1,16 +1,17 @@
 import ContentShell from '../content-shell';
+import { findServicePage, servicePath } from '../../lib/service-pages.mjs';
 import JsonLd from '../json-ld';
 import { services, servicesTitle, servicesDescription, pageMetadata, servicesGraph } from '../../lib/seo.mjs';
 
 export const metadata = pageMetadata({ path: '/szolgaltatasok', title: servicesTitle, description: servicesDescription });
 
 export default function ServicesPage() {
-  return <><JsonLd data={servicesGraph()}/><ContentShell current="Szolgáltatások" heading="Weboldalkészítés és egyedi webapp fejlesztés" intro="A vállalkozás célja határozza meg, milyen digitális megoldásra van szükség. Nézze meg, melyik szolgáltatás illik a projektjéhez.">
+  return <><JsonLd data={servicesGraph()}/><ContentShell current="Szolgáltatások" heading="Weboldalkészítés, webapp fejlesztés és SEO" intro="A vállalkozás célja határozza meg, milyen digitális megoldásra van szükség. Nézze meg, melyik szolgáltatás illik a projektjéhez.">
     <section className="section" id="szolgaltatasi-katalogus"><div className="wrap">
-      <div className="section-heading"><h2>Válassza ki a megfelelő megoldást</h2><p>Négy különböző feladat, közös cél: használható, átgondolt digitális jelenlét.</p></div>
+      <div className="section-heading"><h2>Válassza ki a megfelelő megoldást</h2><p>Öt különböző feladat, közös cél: használható, átgondolt digitális jelenlét.</p></div>
       <div className="service-detail-grid">{services.map(s => <article className="card service-detail" id={s.id} key={s.id}>
         <h3>{s.name}</h3><p>{s.description}</p><p className="audience"><strong>Kinek ajánljuk?</strong> {s.audience}</p>
-        <ul className="feature-list">{s.features.map(f => <li key={f}>{f}</li>)}</ul><a href="/#kapcsolat" className="text-link">Ajánlatkérés a projektre</a>
+        <ul className="feature-list">{s.features.map(f => <li key={f}>{f}</li>)}</ul>{findServicePage(s.id) && <a href={servicePath(s.id)} className="text-link">Részletek: {s.name}</a>}<a href="/#kapcsolat" className="text-link">Ajánlatkérés a projektre</a>
       </article>)}</div>
     </div></section>
     <section className="section portfolio"><div className="wrap"><div className="section-heading"><h2>Weboldal vagy webalkalmazás?</h2><p>Az eltérő célokhoz eltérő tervezési szempontok tartoznak.</p></div><div className="service-detail-grid">

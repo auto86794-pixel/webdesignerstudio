@@ -1,6 +1,6 @@
 import { SITE_NAME, FACEBOOK_URL, SITE_EMAIL } from '../lib/site.mjs';
 
-export default function ContentShell({ current, heading, intro, children }) {
+export default function ContentShell({ current, heading, intro, children, parent }) {
   return <>
     <header className="header"><div className="wrap">
       <a className="brand" href="/" aria-label={`${SITE_NAME} kezdőlap`}><img className="brand-mark" src="/logo-w.svg" alt="" width="68" height="44" aria-hidden="true"/><span><strong>Web<span className="brand-accent">designer</span></strong><small>STUDIO</small></span></a>
@@ -8,7 +8,7 @@ export default function ContentShell({ current, heading, intro, children }) {
     </div></header>
     <main>
       <section className="content-hero"><div className="wrap">
-        <nav className="breadcrumbs" aria-label="Morzsamenü"><a href="/">Kezdőlap</a><span aria-hidden="true"> / </span><span aria-current="page">{current}</span></nav>
+        <nav className="breadcrumbs" aria-label="Morzsamenü"><a href="/">Kezdőlap</a><span aria-hidden="true"> / </span>{parent && <><a href={parent.path}>{parent.name}</a><span aria-hidden="true"> / </span></>}<span aria-current="page">{current}</span></nav>
         <h1>{heading}</h1><p className="lead">{intro}</p>
         <div className="actions"><a className="btn" href="/#kapcsolat">Ajánlatot kérek</a><a className="btn secondary" href={current === 'Szolgáltatások' ? '/referenciak' : '/szolgaltatasok'}>{current === 'Szolgáltatások' ? 'Referenciák' : 'Szolgáltatások'}</a></div>
       </div></section>

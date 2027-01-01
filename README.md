@@ -1,4 +1,4 @@
-# Webdesigner Studio 1.4.0
+# Webdesigner Studio 1.5.0
 
 Reszponzív Next.js webapp, éles domain: https://www.webdesignerstudio.hu.
 - Next.js 16.2.12, React 19.3.1, Node 24 LTS.
@@ -12,7 +12,7 @@ Reszponzív Next.js webapp, éles domain: https://www.webdesignerstudio.hu.
 A ZIP-et csomagold ki a meglévő projektmappába felülírással, majd CMD:
 ```cmd
 git add .
-git commit -m "Webdesigner Studio 1.4.0 - SEO GEO Premium"
+git commit -m "Webdesigner Studio 1.5.0 - SEO GEO Plus"
 git push
 ```
 A Vercel automatikusan deployol. A project Settings → Domains részében ellenőrizd a **webdesignerstudio.hu** egyéni domaint; az adott projekthez mutatott DNS rekordokat a domain-szolgáltatónál add meg. Az elsődleges domain a www.webdesignerstudio.hu; a www nélküli domain erre irányít át (308). Ne töröld a levelezési rekordokat. A domain DNS- és HTTPS-ellenőrzése külön lépés.
@@ -121,3 +121,15 @@ A `BREVO_TRANSPORT=api` értékkel visszatérhetsz a régi integrációhoz, `CON
 Hivatalos útmutatók:
 - https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - https://developers.openai.com/api/docs/bots
+
+
+## 1.5.0 – SEO & GEO Plus
+Négy új, statikusan előállított, önálló szolgáltatási oldal:
+- /szolgaltatasok/weboldalkeszites
+- /szolgaltatasok/landing-oldal
+- /szolgaltatasok/webalkalmazas
+- /szolgaltatasok/seo-geo
+
+Mindegyik önálló címet, leírást, canonical URL-t, Open Graph metaadatot, háromszintű morzsamenüt, Service és látható FAQ JSON-LD-t, saját szakmai tartalmat és ajánlatkérési hivatkozást kapott. A kezdőlapról, az áttekintőről és egymásról is elérhetők. A meglévő weboldal-megújítás szolgáltatás továbbra is szerepel az áttekintőben. A SEO/GEO szolgáltatás külön szerepel a katalógusban. Az ajánlatkérőben SEO/GEO érdeklődésnél az Egyéb projekttípus választható.
+
+A sitemap hét nyilvános canonical URL-t tartalmaz; a meglévő három nem változott. A Search Console-ban a már beküldött sitemap URL-je változatlan, nincs szükség új domainigazolásra. A négy új URL-t a deploy után ellenőrizzük, szükség szerint indexelést kérünk. Nem garantálunk találati helyezést vagy AI-ajánlást. Az adatkezelés noindex, a Brevo SMTP, az API, az űrlap és a referenciák változatlanok. Nem kell új Vercel-változó, adatbázis vagy DNS-rekord.
