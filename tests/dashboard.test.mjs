@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {monthBounds,acceptanceRate,dashboardSections,dueLabel,taskProgress} from '../lib/studio-dashboard.mjs';
+import {dashboardData} from '../lib/studio-dashboard-db.mjs';
+test('month bounds account for year rollover',()=>{assert.deepEqual(monthBounds('2027-01-19'),{start:'2027-01-01',end:'2027-02-01'});assert.deepEqual(monthBounds('2027-12-31'),{start:'2027-12-01',end:'2028-01-01'});});
+test('acceptance rate counts only decided offers',()=>{assert.equal(acceptanceRate(2,1),67);assert.equal(acceptanceRate(0,0),null);assert.equal(acceptanceRate(0,5),0);assert.equal(acceptanceRate(5,0),100);});
+test('failed sections do not masquerade as zero data',()=>assert.deepEqual(dashboardSections([{status:'fulfilled',value:{stats:{all_count:0}}},{status:'rejected',reason:Error('secret')},{status:'fulfilled',value:{stats:{open_count:1}}},{status:'rejected'}]),{crm:{available:true,stats:{all_count:0}},offers:{available:false},projects:{available:true,stats:{open_count:1}},finance:{available:false}}));
+test('dashboard independently tolerates sync throw and rejected promise',async()=>{const d=await dashboardData('2027-01-01',[()=>({stats:{}}),()=>{throw Error('missing');},async()=>({active:[]}),async()=>{throw Error('offline');}]);assert.equal(d.today,'2027-01-01');assert.equal(d.crm.available,true);assert.equal(d.offers.available,false);assert.equal(d.projects.available,true);assert.equal(d.finance.available,false);});
+test('today and overdue are distinct, progress handles empty',()=>{assert.equal(dueLabel('2027-01-01','2027-01-02'),'Lejárt');assert.equal(dueLabel('2027-01-02','2027-01-02'),'Ma esedékes');assert.equal(dueLabel('2027-01-03','2027-01-02'),'Tervezett');assert.equal(taskProgress(0,0),0);assert.equal(taskProgress(2,3),67);});
